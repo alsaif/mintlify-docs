@@ -7,16 +7,12 @@ Three ways to leave the composer.
 
 ## Draft
 
-Saved, never publishes. **Drafts skip settings validation**, so this is how you
-park something incomplete — a post with no privacy level set, or missing its
-image.
+Saved, never publishes. In the app you can save a draft that is not complete yet,
+for example without its picture. When you schedule it, Nushir checks it and shows
+what is missing.
 
-Before promoting a draft, ask what is still missing:
-
-```bash
-curl https://platform.nushir.com/api/public/v1/posts/POST_ID/missing \
-  -H "Authorization: $NUSHIR_API_KEY"
-```
+Over the [API](/public-api/introduction), a draft skips the media and length
+checks only. Settings that the platform requires must still be complete.
 
 ## Schedule
 
@@ -31,8 +27,9 @@ Publishes immediately. Same path as scheduling, without the wait.
 Nushir calls each platform in turn. Per channel, one of three things happens:
 
 - **Success** — the post moves to published and records the returned URL.
-- **Rejection** — the post moves to error and keeps the platform's message.
-- **Token failure** — the channel is flagged for reconnection.
+- **Rejection** — the post shows **Failed**, with a short message that says what to do.
+  See [a post did not publish](/general/troubleshooting/publishing).
+- **The connection ended** — the post fails and the channel needs **Reconnect**.
 
 One channel failing does not stop the others in the group.
 

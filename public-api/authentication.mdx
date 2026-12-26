@@ -7,23 +7,22 @@ description: "Authenticate REST requests with your workspace API key."
 Authorization: your-api-key
 ```
 
-<Warning>
-No `Bearer` prefix. The key is sent raw. Adding `Bearer ` returns `401`, and it
-is the single most common first-call mistake.
-</Warning>
+<Note>
+A `Bearer` prefix is optional. `Authorization: Bearer your-api-key` works too.
+</Note>
 
 ## Workspace API key
 
-**API key** — from *Settings → Developers*. Scoped to the organisation that
+**API key** — from *Settings → Developers*. It works for the workspace that
 created it. This is what you want for your own integration.
 
-MCP OAuth tokens, including tokens beginning with `pos_`, are rejected by this
+MCP OAuth tokens, including tokens beginning with `nus_`, are rejected by this
 REST API. Delegated assistant connections use the [MCP OAuth endpoint](/mcp/introduction)
 and its advertised permissions. Do not send an MCP token to a REST endpoint.
 
 ## Scope
 
-A key acts as the whole organisation. There are no per-key permissions — a key
+A key acts for the whole workspace. There are no per-key permissions — a key
 that can read can also publish, delete posts and disconnect channels.
 
 ## Keeping it safe
@@ -33,8 +32,8 @@ Server-side only. A key in browser code is public the moment the bundle ships,
 and it can disconnect every channel on the account.
 </Warning>
 
-Keep it in an environment variable or a secret manager. If one leaks, revoke it
-in *Settings → Developers* — revocation takes effect immediately.
+Keep it in an environment variable or a secret manager. If it leaks, press
+**Rotate Key** in *Settings → Developers* — the old key stops immediately.
 
 ## Checking a key works
 
@@ -43,4 +42,4 @@ curl -i https://platform.nushir.com/api/public/v1/is-connected \
   -H "Authorization: $NUSHIR_API_KEY"
 ```
 
-`200` means the key is good. `401` means it is missing, wrong, or prefixed.
+`200` means the key is good. `401` means it is missing or wrong.

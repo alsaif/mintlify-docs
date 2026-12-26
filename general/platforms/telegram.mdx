@@ -13,12 +13,18 @@ description: "Connecting Telegram, and the rules it enforces."
 
 ## Connecting
 
-**Add Channel → Telegram**, approve access on the platform, and you are returned
-here. See [connect a channel](/general/channels/connect) for the general flow.
+1. In Nushir, open **Add Channel → Telegram**. The window shows the name of our bot.
+2. In Telegram, add the bot to your channel or group as an administrator.
+3. In Nushir, press **Connect Telegram** and copy the command. It starts with
+   `/connect`.
+4. Send the command in the channel or group. You must be an administrator there.
+
+In a group, send the command under your own name, not as the group. The command
+works for a short time only. If it has expired, start again.
 
 ## Worth knowing
 
-Posts to a channel or group. Adding the bot without admin rights is the usual cause of a silent failure.
+Nushir posts to a channel or a group. If the bot is not an administrator, your posts may not go out.
 
 ## Posting over the API
 

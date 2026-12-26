@@ -1,18 +1,19 @@
 ---
 title: "API keys"
-description: "Create a key, and keep it safe."
+description: "Find your key, and keep it safe."
 ---
 
-Settings → developers.
+Open **Settings**, then **Developers**. Team members with the
+role **User** do not see it.
 
-## Creating a key
+## Your key
 
-Generate one and copy it immediately. It authenticates as your **organisation** —
-anything the key can reach, it can change.
+Your workspace already has a key. Press **Reveal** to see it. It works for
+your whole **workspace** — anything the key can reach, it can change.
 
 ## Using it
 
-Send it raw on the `Authorization` header. No `Bearer` prefix:
+Send it on the `Authorization` header. A `Bearer` prefix is optional:
 
 ```bash
 curl https://platform.nushir.com/api/public/v1/integrations \
@@ -30,10 +31,13 @@ belong on your server.
 </Warning>
 
 Store it in an environment variable or a secret manager, never in the
-repository. If one leaks, revoke it here; revocation is immediate.
+repository. If it leaks, press **Rotate Key** here. You get a new key, and the
+old one stops at once.
 
 ## OAuth apps
 
 Where you are building something other people connect *their* Nushir account to,
-use an OAuth app rather than sharing keys. Those tokens carry a `pos_` prefix and
-resolve to the granting organisation.
+use an OAuth app rather than sharing keys. Those tokens carry a `nus_` prefix,
+work for the workspace that allowed them, and work with
+[MCP](/mcp/introduction). The REST API does not accept them — see
+[OAuth](/public-api/oauth).

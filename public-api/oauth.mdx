@@ -3,11 +3,11 @@ title: "OAuth and the REST API"
 description: "Choose the supported authentication method for your integration."
 ---
 
-The public REST API requires an organization API key. MCP OAuth tokens cannot
-access its routes; sending one returns `401`. A token beginning with `pos_` does
+The public REST API requires a workspace API key. MCP OAuth tokens cannot
+access its routes; sending one returns `401`. A token beginning with `nus_` does
 not act as a REST API key.
 
-For your own server integration, use the raw key header described in
+For your own server integration, use the key header described in
 [Authentication](/public-api/authentication).
 
 ## Delegated assistant connections

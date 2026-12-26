@@ -82,7 +82,9 @@
                 "group": "Get started",
                 "pages": [
                   "general/introduction",
+                  "general/sign-in",
                   "general/quickstart",
+                  "general/home",
                   "general/concepts",
                   "general/where-things-live"
                 ]
@@ -110,6 +112,14 @@
                 ]
               },
               {
+                "group": "Create with AI",
+                "pages": [
+                  "general/create",
+                  "general/credit",
+                  "general/agents"
+                ]
+              },
+              {
                 "group": "Calendar and posts",
                 "pages": [
                   "general/calendar/overview",
@@ -132,7 +142,6 @@
                   "general/automations/auto-post-rss",
                   "general/automations/webhooks",
                   "general/automations/third-party",
-                  "general/agents",
                   "mcp/introduction"
                 ]
               },
@@ -331,7 +340,9 @@
                 "group": "ابدأ هنا",
                 "pages": [
                   "ar/general/introduction",
+                  "ar/general/sign-in",
                   "ar/general/quickstart",
+                  "ar/general/home",
                   "ar/general/concepts",
                   "ar/general/where-things-live"
                 ]
@@ -359,6 +370,14 @@
                 ]
               },
               {
+                "group": "أنشئ بالذكاء الاصطناعي",
+                "pages": [
+                  "ar/general/create",
+                  "ar/general/credit",
+                  "ar/general/agents"
+                ]
+              },
+              {
                 "group": "التقويم والمنشورات",
                 "pages": [
                   "ar/general/calendar/overview",
@@ -381,7 +400,6 @@
                   "ar/general/automations/auto-post-rss",
                   "ar/general/automations/webhooks",
                   "ar/general/automations/third-party",
-                  "ar/general/agents",
                   "ar/mcp/introduction"
                 ]
               },

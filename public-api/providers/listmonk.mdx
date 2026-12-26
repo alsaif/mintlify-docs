@@ -19,7 +19,6 @@ Set `settings.__type` to `"listmonk"`.
 | `template` | string | optional | Template must be an id |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

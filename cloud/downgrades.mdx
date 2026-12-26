@@ -15,14 +15,19 @@ until then.
 
 ## The excess problem
 
-Downgrading below your current channel count does not delete anything
-automatically:
+A lower plan can allow fewer channels than you have. Nushir then switches off
+the channels over the new limit. Nothing is deleted:
 
 <Warning>
-Channels over the new limit stay connected but **publishing to them is
-blocked** until you choose which to remove. Nushir never picks which of your
-channels to disconnect — that decision is yours.
+A switched-off channel **does not publish**. If the time of a post comes while
+its channel is off, the post fails with the message "Publishing needs attention.
+Your post is saved. Check the channel before trying again." You must then
+schedule it again.
 </Warning>
 
-Queued posts to over-limit channels stay queued and resume publishing if the
-channel comes back under the limit — by removing others, or by upgrading again.
+On the **Channels** page, the card of a switched-off channel shows **Over plan
+limit**. The **Billing** page shows how many there are. When you
+move to a higher plan again, the channels switch on again, the oldest first.
+
+A plan without a team has one user. The other members lose access to the
+workspace while you are on that plan. Their posts stay.

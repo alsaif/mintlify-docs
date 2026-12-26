@@ -21,14 +21,14 @@ Selecting four channels in the composer creates four posts that share a **group*
 The group is what lets Nushir treat them as one thing — delete the group and all
 four go, and the calendar shows them together.
 
-This is why the API has both `DELETE /posts/{id}` and
-`DELETE /posts/group/{group}`.
+In the API, `DELETE /posts/{id}` and `DELETE /posts/group/{group}` both delete
+the whole group.
 
 ## Part
 
 A post can have several parts. On platforms that support threads, the parts
-publish as a thread. On platforms that do not, the later parts publish as
-comments on the first.
+publish as a thread. On most others, the later parts publish as comments on the
+first. TikTok, YouTube, Pinterest and Google My Business publish the first part only.
 
 ## Slot
 
@@ -43,8 +43,8 @@ calendar to that client. Called `customer` in the API.
 
 ## Plug
 
-A rule that runs automatically after a post performs — auto-repost, or
-auto-comment once a post passes a threshold. See [plugs](/general/automations/plugs).
+A rule that runs automatically after a post passes a number of likes — it reposts
+that post, or adds a comment to it. See [plugs](/general/automations/plugs).
 
 ## State
 
@@ -52,7 +52,7 @@ Every post is in exactly one state:
 
 | State | Meaning |
 |---|---|
-| `DRAFT` | Saved, never publishes. Skips settings validation. |
+| `DRAFT` | Saved, never publishes. In the app you can save it with settings still missing. |
 | `QUEUE` | Scheduled. Will publish at its date. |
 | `PUBLISHED` | Sent to the platform successfully. |
-| `ERROR` | Publishing was attempted and the platform rejected it. |
+| `ERROR` | The post did not go out, for example because the platform rejected it or its channel was switched off. |

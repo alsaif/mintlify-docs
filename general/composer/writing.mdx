@@ -19,13 +19,16 @@ can rely on across every channel.
 ## Character counts
 
 Every selected channel shows its own remaining count, because limits differ
-per platform — and per instance, on Mastodon. When several channels share the
+per platform. When several channels share the
 global draft, the *lowest* limit is the one that blocks scheduling.
 
 ## Mentions and hashtags
 
-Typed as text. A platform that resolves `@handle` or `#tag` does so on its own
-side — Nushir does not verify a mention exists before publishing.
+On X, LinkedIn, Threads, Instagram, Discord and Bluesky, give the channel its own
+text and type `@`. Nushir searches for the account, and you choose it from the
+list. Everywhere else a mention is plain text.
+
+A hashtag is always plain text. The platform turns `#tag` into a link itself.
 
 ## Emoji
 

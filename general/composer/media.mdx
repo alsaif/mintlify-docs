@@ -13,8 +13,8 @@ is why a post that is fine on X may be blocked on Instagram.
 
 The two that catch people most often:
 
-- **Some platforms will not accept a text-only post.** Instagram and TikTok both
-  require media.
+- **Some platforms will not accept a text-only post.** Instagram, TikTok,
+  Pinterest and YouTube require media. YouTube takes video only.
 - **Aspect ratio and duration are enforced by the platform**, not by Nushir. A
   video the composer accepts can still be rejected on publish if it falls
   outside what the platform allows.
@@ -43,10 +43,13 @@ curl -X POST https://platform.nushir.com/api/public/v1/upload-from-url \
   -d '{"url":"https://example.com/video.mp4"}'
 ```
 
-Both return a media item. Reference its `id` from the post:
+Both return a media item. In the post, use its `id` and its `path`:
 
 ```json
-{ "content": "Launch day.", "image": [{ "id": "med_01H9" }] }
+{
+  "content": "Launch day.",
+  "image": [{ "id": "med_01H9", "path": "https://.../photo.jpg" }]
+}
 ```
 
 <Note>

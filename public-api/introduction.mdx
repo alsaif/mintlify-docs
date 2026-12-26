@@ -30,9 +30,8 @@ what the routes are called.
 
 ## Rate limits
 
-**90 requests per hour** per organisation, across every endpoint together.
-Crossing it returns `429`. Batch reads where you can - one bounded
-`GET /posts` beats polling per post.
+**90 calls to `POST /posts` per hour** for each workspace. Other calls do not
+count. If you go over the limit, the answer is `429`. Wait and try again.
 
 ## Testing without writing code
 
@@ -41,7 +40,7 @@ key from *Settings → Developers* into the **Authorization** field, fill the
 parameters, and press **Send**.
 
 <Warning>
-The panel talks to your live organisation - a `POST /posts` from the docs
+The panel talks to your real workspace - a `POST /posts` from the docs
 creates a real post, and a delete really deletes. Test destructive calls
 against a draft, not a published campaign.
 </Warning>
@@ -59,10 +58,11 @@ at 09:00 UTC no matter what timezone the account displays.
   </Step>
   <Step title="Upload media">
     `POST /upload` or `POST /upload-from-url`, if the post needs it. Keep the
-    returned media `id`.
+    `id` and the `path` that you get back. The post needs both.
   </Step>
   <Step title="Pick a time">
-    `GET /find-slot/{id}` for the next free slot, or choose your own.
+    `GET /find-slot/{id}` for the next free time, or choose your own. The answer
+    is in UTC. Add `Z` before you send it.
   </Step>
   <Step title="Create the post">
     `POST /posts` with the channel, the content and that channel's `settings`.
@@ -73,9 +73,10 @@ at 09:00 UTC no matter what timezone the account displays.
 </Steps>
 
 <Tip>
-Building something incrementally? Create posts with `"type": "draft"` — drafts
-skip settings validation, so you can assemble one over several calls, then use
-`/posts/{id}/missing` to see what is still outstanding.
+Want to check a post first? Send it with `"type": "draft"`. A draft is never
+published. It skips the media and length checks, but settings that the platform
+requires must still be complete. `GET /integration-settings/{id}` returns the
+rules of a channel.
 </Tip>
 
 ## Browse stored media

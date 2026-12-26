@@ -13,8 +13,6 @@ Set `settings.__type` to `"youtube"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `value` | string | **required** |  |
-| `label` | string | **required** |  |
 | `title` | string | **required** |  |
 | `type` | enum | **required** | Accepted: `public`, `private`, `unlisted`. |
 | `selfDeclaredMadeForKids` | enum | optional | Accepted: `yes`, `no`. |
@@ -22,7 +20,6 @@ Set `settings.__type` to `"youtube"`.
 | `tags` | array | optional |  |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

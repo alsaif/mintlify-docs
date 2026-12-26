@@ -13,18 +13,20 @@ Set `settings.__type` to `"reddit"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `id` | string | **required** |  |
-| `name` | string | **required** |  |
-| `subreddit` | string | **required** | Subreddit must start with /r |
+| `subreddit` | array | **required** | At least one item. Each item is `{ "value": { ... } }` with the fields below. |
+
+The fields inside `value`:
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `subreddit` | string | **required** | For example `r/example`. |
 | `title` | string | **required** |  |
-| `type` | string | **required** | Must be any of link, self (normal post), image, video, videogif |
-| `url` | string (URL) | optional |  |
+| `type` | enum | **required** | Accepted: `self` (text), `link`, `media` (the first attached picture or MP4). |
+| `url` | string (URL) | with `link` |  |
 | `is_flair_required` | boolean | **required** |  |
-| `flair` | object | optional |  |
-| `value` | object | **required** |  |
+| `flair` | object | if a flair is required | `id` and `name`. |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

@@ -22,27 +22,30 @@ Worth doing when:
 - Only one platform should carry the link.
 
 <Warning>
-Detaching is one-way in practice. Reattaching a channel to the global draft
-discards the tailored version — the composer will ask before doing it.
+If you press **Back to global**, the text you wrote for that channel is deleted and
+you cannot get it back. The composer asks you first.
 </Warning>
 
 ## Over the API
 
 There is no global/per-channel distinction in the API. Each entry in `posts`
-carries its own `value` array, so you send the final text per channel:
+carries its own `value` array, so you send the final text per channel. Some
+platforms also need [settings](/public-api/channel-settings):
 
 ```json
 {
   "type": "schedule",
   "date": "2026-09-01T09:00:00Z",
+  "shortLink": false,
+  "tags": [],
   "posts": [
     {
       "integration": { "id": "CHANNEL_A" },
-      "value": [{ "content": "The long version, for LinkedIn." }]
+      "value": [{ "content": "The long version, for LinkedIn.", "image": [] }]
     },
     {
       "integration": { "id": "CHANNEL_B" },
-      "value": [{ "content": "The short version." }]
+      "value": [{ "content": "The short version.", "image": [] }]
     }
   ]
 }

@@ -9,7 +9,7 @@ one channel is blocked on another.
 
 ## Media requirements
 
-The rule that catches people most often. Two platforms will not accept a
+The rule that catches people most often. Four platforms will not accept a
 text-only post at all:
 
 | Platform | Media |
@@ -25,20 +25,20 @@ text-only post at all:
 | Behaviour | Platforms |
 |---|---|
 | Native thread | X, Bluesky, Mastodon, Threads |
-| Follow-up comments | LinkedIn, Facebook, Instagram, TikTok, YouTube, Reddit |
+| Follow-up comments | LinkedIn, Facebook, Instagram, Reddit |
 | Follow-up messages | Discord, Telegram, Slack |
-| Not supported | Pinterest |
+| Not supported, only the first part is published | TikTok, YouTube, Pinterest, Google My Business |
 
 ## Analytics coverage
 
 | Reporting | Platforms |
 |---|---|
-| Account and post metrics | Instagram, TikTok, LinkedIn, Facebook, YouTube, Pinterest |
-| Post metrics only | Threads |
-| Limited | X, Reddit |
-| None | Discord, Telegram, Slack, Mastodon, Bluesky |
+| Account and post metrics | Instagram, TikTok, LinkedIn pages, Facebook, YouTube, Pinterest, Threads, Google My Business |
+| Limited | X |
+| None | LinkedIn personal profiles, Reddit, Discord, Telegram, Slack, Mastodon, Bluesky |
 
-Platforms reporting nothing return an empty result, not an error.
+Platforms reporting nothing return an empty result, not an error. Analytics needs
+a [paid plan](/cloud/plans).
 
 ## Account types
 
@@ -57,4 +57,4 @@ The `identifier` on a channel decides which `settings` object a post must carry:
 
 `x` · `linkedin` · `linkedin-page` · `facebook` · `instagram` ·
 `instagram-standalone` · `threads` · `tiktok` · `youtube` · `pinterest` ·
-`reddit` · `discord` · `telegram` · `slack` · `mastodon` · `bluesky`
+`reddit` · `discord` · `telegram` · `slack` · `mastodon` · `bluesky` · `gmb`
