@@ -28,6 +28,9 @@ description: "المنصات التي تُبلغ عن المقاييس، وما 
 
 المنصة التي لا تُبلغ عن شيء تُرجع نتيجة فارغة، لا خطأً.
 
+تظهر عبارة **قريبًا** في التطبيق على بعض هذه القنوات، ولا يمكنك ربطها بعد. راجع
+[مرجع المنصات](/ar/general/platforms/overview).
+
 ## التوقيت
 
 تملأ المنصات المقاييس وفق جداولها الخاصة — عادة في غضون يوم، ويكاد ذلك لا
@@ -35,12 +38,14 @@ description: "المنصات التي تُبلغ عن المقاييس، وما 
 
 ## عبر واجهة API
 
+أرسل `date` مع كل طلب، وهو عدد الأيام السابقة التي تريد أرقامها.
+
 ```bash
 # per channel
-curl https://platform.nushir.com/api/public/v1/analytics/CHANNEL_ID \
+curl "https://platform.nushir.com/api/public/v1/analytics/CHANNEL_ID?date=30" \
   -H "Authorization: $NUSHIR_API_KEY"
 
 # per post
-curl https://platform.nushir.com/api/public/v1/analytics/post/POST_ID \
+curl "https://platform.nushir.com/api/public/v1/analytics/post/POST_ID?date=30" \
   -H "Authorization: $NUSHIR_API_KEY"
 ```

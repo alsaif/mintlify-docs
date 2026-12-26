@@ -4,8 +4,7 @@ description: "The `settings` object for `x` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `x` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"x"`.
 
@@ -13,12 +12,12 @@ Set `settings.__type` to `"x"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `community` | object | optional |  |
+| `community` | string | optional | The link of an X community: `https://x.com/i/communities/` and its number. |
 | `who_can_reply_post` | enum | **required**, except for an article | Accepted: `everyone`, `following`, `mentionedUsers`, `subscribers`, `verified`. |
 | `post_type` | enum | optional | post = a regular short post (plain text). article = a long-form X article: write the post content as HTML (p, h1, h2, h3, ul, ol, li, strong, u, a) - the formatting is kept in the article. Accepted: `post`, `article`. |
-| `article_title` | string | optional | The title of the article, required when post_type is article |
-| `article_status` | enum | optional | draft = save the article as a draft on X, published = publish it right away, required when post_type is article. Accepted: `draft`, `published`. |
-| `article_cover` | object | optional | Optional cover image for the article, only used when post_type is article |
+| `article_title` | string | with `article` | The title of the article. |
+| `article_status` | enum | with `article` | `draft` saves the article as a draft on X. `published` publishes it right away. |
+| `article_cover` | object | optional | The cover picture of an article: `{ "id", "path" }` from an upload. |
 | `made_with_ai` | boolean | optional |  |
 | `paid_partnership` | boolean | optional |  |
 

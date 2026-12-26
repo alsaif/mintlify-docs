@@ -16,7 +16,26 @@ description: "إشعار نظام آخر عندما ينشر نُشر."
 
 ## الاستقبال
 
-يرسل نُشر طلب POST بجسم JSON يحدّد المنشور والقناة والنتيجة.
+يرسل نُشر طلب `POST` ومعه نص JSON. والنص قائمة فيها منشور واحد:
+
+```json
+[
+  {
+    "id": "POST_ID",
+    "content": "Launch day.",
+    "publishDate": "2026-09-01T09:00:00.000Z",
+    "releaseURL": "https://www.instagram.com/p/EXAMPLE/",
+    "state": "PUBLISHED",
+    "integration": {
+      "id": "CHANNEL_ID",
+      "name": "My shop",
+      "providerIdentifier": "instagram",
+      "picture": "https://example.com/avatar.jpg",
+      "type": "social"
+    }
+  }
+]
+```
 
 أمران ينبغي لكل جهة مستقبِلة القيام بهما:
 

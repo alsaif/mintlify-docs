@@ -1,7 +1,10 @@
 ---
 title: "Images and video"
-description: "Adding media, and the limits that actually bite."
+description: "How to add pictures and videos, and what can stop a post."
 ---
+
+Do you want to make a picture or a video with AI? See
+[Make pictures and videos](/general/create).
 
 Attach from the composer, or reuse anything already in the
 [media library](/general/media-library).
@@ -33,8 +36,8 @@ curl -X POST https://platform.nushir.com/api/public/v1/upload \
   -F "file=@video.mp4"
 ```
 
-Already at a public URL — the server fetches it directly, so a large video never
-travels through your process:
+Already at a public URL — our server fetches it directly, so a large video does not
+go through your program:
 
 ```bash
 curl -X POST https://platform.nushir.com/api/public/v1/upload-from-url \

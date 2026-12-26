@@ -4,8 +4,7 @@ description: "The `settings` object for `pinterest` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `pinterest` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"pinterest"`.
 
@@ -13,10 +12,10 @@ Set `settings.__type` to `"pinterest"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `title` | string | optional |  |
+| `title` | string | optional | At most 100 characters. |
 | `link` | string (URL) | optional |  |
 | `dominant_color` | string | optional |  |
-| `board` | string | **required** | board must be an id |
+| `board` | string | **required** | The number of the board, not its name. |
 
 <Note>
 `POST /posts` checks these settings for every post, drafts too. See

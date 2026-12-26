@@ -5,10 +5,6 @@ info:
   description: |
     Schedule, publish and measure social posts on Nushir from your own code.
 
-    Every route below is derived from the running application
-    (`public.integrations.controller.ts`), so this document describes what the
-    API actually does rather than what it is intended to do.
-
     ## Base URL
 
     ```
@@ -56,14 +52,18 @@ info:
 
     | Status | Meaning |
     |---|---|
-    | `400` | The body failed validation. The response names the offending fields. |
+    | `400` | The request is not valid. The answer names what is wrong. |
     | `401` | Missing or invalid `Authorization` header. |
     | `402` | Authenticated, but the plan does not permit the action. `code` names the reason. |
     | `404` | No such object **in your workspace**. |
+    | `429` | More than 90 calls to `POST /posts` in one hour. |
 
-    A `404` is returned rather than `403` when an object exists but belongs to
-    someone else, so the API never confirms that another workspace's id is
-    real.
+    The reason is in `message`. Some answers, such as every `401`, have `msg`
+    and no `message`.
+
+    With a wrong id, most calls answer `404`. `POST /posts` and
+    `PUT /posts/{id}/status` answer `400`. An id of another workspace gives the
+    same answer, so the API never confirms that it is real.
 servers:
   - url: https://platform.nushir.com/api/public/v1
     description: Production
@@ -105,7 +105,7 @@ components:
         identifier:
           type: string
           description: >-
-            The platform this channel posts to — `x`, `linkedin`, `tiktok`,
+            The platform this channel posts to — `x`, `youtube`, `tiktok`,
             `instagram`, and so on. This value decides which `settings` object
             a post must carry.
           example: tiktok
@@ -115,8 +115,9 @@ components:
         disabled:
           type: boolean
           description: >-
-            A disabled channel stays on the account and keeps its history, but
-            is skipped when a post is published.
+            A disabled channel stays on the account and keeps its history. If the
+            time of a post comes while its channel is disabled, the post fails
+            with the state `ERROR`.
         profile:
           type: string
           description: The handle or profile id on the platform.
@@ -171,7 +172,10 @@ components:
           description: >-
             One entry per part of the post. A single entry is an ordinary post;
             several entries make a thread on platforms that support one, and
-            become follow-up comments on those that do not.
+            become comments on most others. Some platforms publish the first
+            entry only: TikTok, YouTube, Pinterest, Google My Business,
+            WordPress, Medium, Hashnode, Dev.to, Tumblr, MeWe, Dribbble and
+            ListMonk.
           items: { $ref: '#/components/schemas/PostContent' }
         group:
           type: string
@@ -224,6 +228,12 @@ components:
             - type: array
               items: { type: string }
         error: { type: string }
+        msg:
+          type: string
+          description: The reason, in answers that have no `message`, such as a `401`.
+        code:
+          type: string
+          description: The reason as a fixed word, in a `402`.
 
 paths:
   /integrations:
@@ -258,6 +268,8 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
+              example:
+                msg: Invalid API key
 
   /integrations/{id}:
     delete:
@@ -277,7 +289,6 @@ paths:
           schema: { type: string }
       responses:
         '200': { description: Disconnected. }
-        '404': { description: No such channel in your workspace. }
 
   /integration-settings/{id}:
     get:
@@ -327,11 +338,14 @@ paths:
       operationId: getIntegrationUrl
       description: |
         Returns the platform's authorisation URL. Send the user there; they
-        approve access on the platform and are returned to Nushir, which
-        completes the exchange and stores the credentials.
+        approve access on the platform and are returned to Nushir, and the channel
+        is connected.
 
         The `integration` parameter is the platform identifier — `tiktok`,
-        `linkedin`, `instagram` and so on.
+        `youtube`, `instagram` and so on.
+
+        Some platforms are marked **Coming soon** in the app. You cannot connect
+        them yet.
       parameters:
         - name: integration
           in: path
@@ -341,6 +355,15 @@ paths:
       responses:
         '200':
           description: The URL to send the user to.
+        '400':
+          description: |
+            The platform is coming soon, its identifier is wrong, or it can only
+            be connected in the app. The reason is in `msg`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                msg: This channel is coming soon. It cannot be connected yet.
 
   /find-slot/{id}:
     get:
@@ -375,6 +398,20 @@ paths:
       tags: [Posts]
       summary: List posts
       operationId: listPosts
+      x-codeSamples:
+        - lang: bash
+          label: cURL
+          source: |
+            curl "https://platform.nushir.com/api/public/v1/posts?startDate=2026-09-01T00:00:00Z&endDate=2026-09-30T23:59:59Z" \
+              -H "Authorization: $NUSHIR_API_KEY"
+        - lang: javascript
+          label: JavaScript
+          source: |
+            const response = await fetch(
+              'https://platform.nushir.com/api/public/v1/posts?startDate=2026-09-01T00:00:00Z&endDate=2026-09-30T23:59:59Z',
+              { headers: { Authorization: process.env.NUSHIR_API_KEY } }
+            );
+            console.log(await response.json());
       description: |
         Posts between two dates. Both dates are required, at most 93 days
         apart.
@@ -475,7 +512,7 @@ paths:
                         __type: instagram
                         post_type: post
               draft:
-                summary: Save a draft for LinkedIn
+                summary: Save a draft for Threads
                 value:
                   type: draft
                   date: '2026-09-01T09:00:00Z'
@@ -487,19 +524,24 @@ paths:
                         - content: Something for later.
                           image: []
                       settings:
-                        __type: linkedin
+                        __type: threads
       responses:
-        '200':
+        '201':
           description: Created.
         '400':
           description: |
             Validation failed. The most common causes are a missing `settings`
             object for a channel that requires one, a missing `image` or `tags`,
-            and a post with no media on a platform that will not accept text
-            alone. The message names what is missing.
+            a wrong channel id, and a post with no media on a platform that will
+            not accept text alone. The message names what is missing.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
+              example:
+                statusCode: 400
+                message:
+                  - posts.0.settings.Choose who can see this TikTok post.
+                error: Bad Request
         '402':
           description: |
             The plan does not allow this post, for example because a Free
@@ -595,6 +637,7 @@ paths:
                   additionalProperties: true
       responses:
         '200': { description: Updated. }
+        '404': { description: No such post in your workspace. }
 
   /posts/{id}/status:
     put:
@@ -622,6 +665,7 @@ paths:
                   enum: [draft, schedule]
       responses:
         '200': { description: Updated. }
+        '400': { description: "No such post in your workspace, or its status cannot be changed now." }
 
   /posts/{id}/release-id:
     put:
@@ -647,6 +691,7 @@ paths:
                 releaseId: { type: string }
       responses:
         '200': { description: Updated. }
+        '404': { description: No such post in your workspace. }
 
   /media:
     get:
@@ -701,8 +746,8 @@ paths:
         Uploads media and returns its `id` and `path`. Put both in the `image`
         array of a post.
 
-        Send `multipart/form-data`. Size limits come from the deployment's
-        upload configuration, not from this API.
+        Send `multipart/form-data`. A picture can have up to 10 MB. The only video
+        format is MP4. For a big video, use `POST /upload-from-url`.
       requestBody:
         required: true
         content:
@@ -714,7 +759,7 @@ paths:
                   type: string
                   format: binary
       responses:
-        '200':
+        '201':
           description: The stored media item.
           content:
             application/json:
@@ -730,7 +775,8 @@ paths:
         travel through your own process.
 
         The URL must be publicly reachable — the server fetches it directly and
-        sends no credentials.
+        sends no credentials. A picture can have up to 10 MB and an MP4 video up
+        to 1 GB.
       requestBody:
         required: true
         content:
@@ -741,7 +787,7 @@ paths:
               properties:
                 url: { type: string, format: uri }
       responses:
-        '200':
+        '201':
           description: The stored media item.
           content:
             application/json:
@@ -752,6 +798,20 @@ paths:
       tags: [Analytics]
       summary: Channel analytics
       operationId: getChannelAnalytics
+      x-codeSamples:
+        - lang: bash
+          label: cURL
+          source: |
+            curl "https://platform.nushir.com/api/public/v1/analytics/CHANNEL_ID?date=30" \
+              -H "Authorization: $NUSHIR_API_KEY"
+        - lang: javascript
+          label: JavaScript
+          source: |
+            const response = await fetch(
+              'https://platform.nushir.com/api/public/v1/analytics/CHANNEL_ID?date=30',
+              { headers: { Authorization: process.env.NUSHIR_API_KEY } }
+            );
+            console.log(await response.json());
       description: |
         Account-level figures for one channel — followers, views and the like.
 
@@ -764,9 +824,10 @@ paths:
           schema: { type: string }
         - name: date
           in: query
-          required: false
-          schema: { type: string }
-          description: Days of history to return.
+          required: true
+          schema: { type: integer, minimum: 1 }
+          example: 30
+          description: The number of days to look back.
       responses:
         '200': { description: The metrics the platform reported. }
 
@@ -775,6 +836,20 @@ paths:
       tags: [Analytics]
       summary: Post analytics
       operationId: getPostAnalytics
+      x-codeSamples:
+        - lang: bash
+          label: cURL
+          source: |
+            curl "https://platform.nushir.com/api/public/v1/analytics/post/POST_ID?date=30" \
+              -H "Authorization: $NUSHIR_API_KEY"
+        - lang: javascript
+          label: JavaScript
+          source: |
+            const response = await fetch(
+              'https://platform.nushir.com/api/public/v1/analytics/post/POST_ID?date=30',
+              { headers: { Authorization: process.env.NUSHIR_API_KEY } }
+            );
+            console.log(await response.json());
       description: |
         Per-post performance, for platforms that report it. Only meaningful
         once the post has published.
@@ -783,6 +858,12 @@ paths:
           in: path
           required: true
           schema: { type: string }
+        - name: date
+          in: query
+          required: true
+          schema: { type: integer, minimum: 1 }
+          example: 30
+          description: The number of days to look back.
       responses:
         '200': { description: The metrics the platform reported. }
 
@@ -830,4 +911,4 @@ paths:
               type: object
               additionalProperties: true
       responses:
-        '200': { description: The provider's response. }
+        '201': { description: The provider's response. }

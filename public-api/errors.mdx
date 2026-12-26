@@ -5,7 +5,7 @@ description: "What each status means, and what it usually is."
 
 | Status | Meaning | Usually |
 |---|---|---|
-| `400` | Validation failed | A missing `settings` field, or a date that is not ISO-8601 |
+| `400` | The request is not valid | A missing `settings` field, a date that is not ISO-8601, or a wrong channel id in `POST /posts` |
 | `401` | Not authenticated | Missing header, or a wrong key |
 | `402` | Plan does not allow it | Plan limit reached — `code` names the reason |
 | `404` | Not found | Wrong id — or an id that belongs to another workspace |
@@ -24,14 +24,25 @@ description: "What each status means, and what it usually is."
 `message` is a string for single errors and an array when several fields failed.
 Handle both.
 
+Some answers have `msg` and no `message`. A `401` always looks like this:
+
+```json
+{ "msg": "Invalid API key" }
+```
+
+Read `message` first. If it is not there, read `msg`.
+
 A `402` also carries `code`, for example `CHANNEL_LIMIT_REACHED`. Read the code
 rather than the message.
 
-## Why a wrong id gives 404, not 403
+## If the id is wrong
 
-An object that exists but belongs to another workspace returns `404`, the
-same as one that does not exist at all. That is deliberate: the API never
-confirms that someone else's id is real.
+Most calls answer `404`. Creating a post for a wrong channel and changing the
+status of a wrong post answer `400`. A few lists, such as the analytics of a post,
+come back empty.
+
+The answer is the same if the id belongs to another workspace. That is deliberate:
+the API never confirms that someone else's id is real.
 
 ## Validation is the one to plan for
 

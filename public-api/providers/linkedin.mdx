@@ -3,9 +3,12 @@ title: "LinkedIn"
 description: "The `settings` object for `linkedin` channels on POST /posts."
 ---
 
+<Note>
+This channel is marked **Coming soon** in the app. You cannot connect it yet.
+</Note>
+
 Channels whose `identifier` is `linkedin` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"linkedin"`.
 
@@ -15,6 +18,7 @@ Set `settings.__type` to `"linkedin"`.
 |---|---|---|---|
 | `post_as_images_carousel` | boolean | optional |  |
 | `carousel_name` | string | optional |  |
+| `url` | string (URL) | optional | A public website address. It starts with `http://` or `https://`, has no port number and has at most 2048 characters. |
 
 <Note>
 `POST /posts` checks these settings for every post, drafts too. See

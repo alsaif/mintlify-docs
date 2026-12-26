@@ -4,8 +4,7 @@ description: "The `settings` object for `mewe` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `mewe` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"mewe"`.
 
@@ -13,8 +12,8 @@ Set `settings.__type` to `"mewe"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `postType` | enum | **required** | Where to post: timeline or group Accepted: `timeline`, `group`. |
-| `group` | string | optional | Group must be an id |
+| `postType` | enum | **required** | Accepted: `timeline`, `group`. |
+| `group` | string | if `postType` is `group` | The id of the group. |
 
 <Note>
 `POST /posts` checks these settings for every post, drafts too. See

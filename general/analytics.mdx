@@ -28,6 +28,9 @@ each platform exposes.** Nushir shows nothing rather than estimating.
 
 A platform that reports nothing returns an empty result, not an error.
 
+Some of these channels are marked **Coming soon** in the app. You cannot connect
+them yet. See the [platform reference](/general/platforms/overview).
+
 ## Timing
 
 Platforms populate metrics on their own schedule — usually within a day, and
@@ -35,12 +38,14 @@ almost never instantly. An empty result an hour after publishing is normal.
 
 ## Over the API
 
+Send `date` with every call. It is the number of days to look back.
+
 ```bash
 # per channel
-curl https://platform.nushir.com/api/public/v1/analytics/CHANNEL_ID \
+curl "https://platform.nushir.com/api/public/v1/analytics/CHANNEL_ID?date=30" \
   -H "Authorization: $NUSHIR_API_KEY"
 
 # per post
-curl https://platform.nushir.com/api/public/v1/analytics/post/POST_ID \
+curl "https://platform.nushir.com/api/public/v1/analytics/post/POST_ID?date=30" \
   -H "Authorization: $NUSHIR_API_KEY"
 ```

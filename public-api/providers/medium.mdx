@@ -4,8 +4,7 @@ description: "The `settings` object for `medium` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `medium` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"medium"`.
 
@@ -13,13 +12,22 @@ Set `settings.__type` to `"medium"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `value` | string | **required** |  |
-| `label` | string | **required** |  |
-| `title` | string | **required** |  |
-| `subtitle` | string | **required** |  |
-| `canonical` | string | optional |  |
-| `publication` | string | optional |  |
-| `tags` | array | optional |  |
+| `title` | string | **required** | At least 2 characters. |
+| `subtitle` | string | **required** | At least 2 characters. |
+| `canonical` | string (URL) | optional | The first address of the article, if it is published elsewhere. |
+| `publication` | string | optional | The id of a Medium publication. |
+| `tags` | array | optional | At most 4 items. Each item is `{ "value": "news", "label": "news" }`. |
+
+Example:
+
+```json
+{
+  "__type": "medium",
+  "title": "Our new store is open",
+  "subtitle": "What you find there",
+  "tags": [{ "value": "news", "label": "news" }]
+}
+```
 
 <Note>
 `POST /posts` checks these settings for every post, drafts too. See

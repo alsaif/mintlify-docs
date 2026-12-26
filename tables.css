@@ -1,0 +1,14 @@
+/* The site gives every table cell a minimum width of 150px. Tables with four or
+ * more columns were then wider than the page, and the last column was cut on a
+ * normal laptop. Smaller cells show the whole table.
+ */
+.mdx-content table:has(th:nth-child(4)) td {
+  min-width: 5rem;
+}
+.mdx-content table:has(th:nth-child(4)) td:first-child {
+  min-width: 8rem;
+}
+.mdx-content table:has(th:nth-child(7)) td,
+.mdx-content table:has(th:nth-child(7)) td:first-child {
+  min-width: 6rem;
+}

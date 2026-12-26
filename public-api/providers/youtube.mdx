@@ -4,8 +4,7 @@ description: "The `settings` object for `youtube` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `youtube` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"youtube"`.
 
@@ -13,11 +12,11 @@ Set `settings.__type` to `"youtube"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `title` | string | **required** |  |
+| `title` | string | **required** | 1 to 100 characters. |
 | `type` | enum | **required** | Accepted: `public`, `private`, `unlisted`. |
 | `selfDeclaredMadeForKids` | enum | optional | Accepted: `yes`, `no`. |
-| `thumbnail` | object | optional |  |
-| `tags` | array | optional |  |
+| `thumbnail` | object | optional | `{ "id", "path" }` from an upload. |
+| `tags` | array | optional | Each item is `{ "value": "news", "label": "news" }`. All tags together have at most 500 characters. |
 
 <Note>
 `POST /posts` checks these settings for every post, drafts too. See

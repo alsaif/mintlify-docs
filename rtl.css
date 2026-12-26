@@ -82,3 +82,17 @@ html[lang="ar"] .mdx-content ul > li::before {
 html[lang="ar"] .mdx-content th {
   text-align: start;
 }
+
+/* Questions that open (accordions): the title is a button with a physical
+ * text-align: left, so an Arabic title stood far away from its arrow. The arrow
+ * of a closed question also pointed away from the text, and the previous and
+ * next arrows at the end of a page pointed the wrong way.
+ */
+html[lang="ar"] [data-component-part="accordion-title-container"],
+html[lang="ar"] [data-component-part="accordion-title"] {
+  text-align: start;
+}
+html[lang="ar"] [data-component-part="accordion-caret-right"],
+html[lang="ar"] [data-component-part="pagination-chevron"] {
+  scale: -1 1;
+}
