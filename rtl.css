@@ -54,3 +54,31 @@ html[lang="ar"] [role="dialog"] textarea {
     margin-right: var(--sidebar-width, 19rem) !important;
   }
 }
+
+/* Steps, bullet lists and table headings also use physical left/right values.
+ * Without this, the step number covers the first letters of an Arabic step
+ * title, bullets sit at the end of the line, and table headings do not stand
+ * above their cells.
+ */
+html[lang="ar"] [data-component-part="step-number"] {
+  margin-left: 0;
+  margin-right: -13px;
+}
+html[lang="ar"] [data-component-part="step-number"] + div {
+  padding-left: 1px;
+  padding-right: 2rem;
+}
+html[lang="ar"] .mdx-content ul {
+  padding-right: 0;
+}
+html[lang="ar"] .mdx-content ul > li {
+  padding-left: 0;
+  padding-right: 2rem;
+}
+html[lang="ar"] .mdx-content ul > li::before {
+  left: auto;
+  right: 0.5rem;
+}
+html[lang="ar"] .mdx-content th {
+  text-align: start;
+}
