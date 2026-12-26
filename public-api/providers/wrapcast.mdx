@@ -3,9 +3,12 @@ title: "Warpcast (Farcaster)"
 description: "The `settings` object for `wrapcast` channels on POST /posts."
 ---
 
+<Note>
+This channel is marked **Coming soon** in the app. You cannot connect it yet.
+</Note>
+
 Channels whose `identifier` is `wrapcast` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"wrapcast"`.
 
@@ -13,10 +16,18 @@ Set `settings.__type` to `"wrapcast"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `id` | string | **required** |  |
+| `subreddit` | array | optional | The Farcaster channels to post to. Each item is `{ "value": { "id": "CHANNEL_ID" } }`. |
+
+Example:
+
+```json
+{
+  "__type": "wrapcast",
+  "subreddit": [{ "value": { "id": "CHANNEL_ID" } }]
+}
+```
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

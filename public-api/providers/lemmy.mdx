@@ -4,8 +4,7 @@ description: "The `settings` object for `lemmy` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `lemmy` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"lemmy"`.
 
@@ -13,14 +12,35 @@ Set `settings.__type` to `"lemmy"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `subreddit` | string | **required** |  |
-| `id` | string | **required** |  |
-| `title` | string | **required** |  |
-| `url` | string (URL) | optional |  |
-| `value` | object | **required** |  |
+| `subreddit` | array | **required** | The communities to post to. At least one item. Each item is `{ "value": { ... } }` with the fields below. |
+
+The fields inside `value`:
+
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `subreddit` | string | **required** | The name of the community. At least 2 characters. |
+| `id` | string | **required** | The id of the community. |
+| `title` | string | **required** | The title of the post. At least 2 characters. |
+| `url` | string (URL) | optional | A link to add to the post. |
+
+Example:
+
+```json
+{
+  "__type": "lemmy",
+  "subreddit": [
+    {
+      "value": {
+        "subreddit": "news",
+        "id": "123",
+        "title": "Our new store is open"
+      }
+    }
+  ]
+}
+```
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

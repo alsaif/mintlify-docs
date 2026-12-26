@@ -1,28 +1,26 @@
 ---
 title: "RSS auto-posting"
-description: "Turn a feed into scheduled posts."
+description: "Turn a feed into drafts that wait for you."
 ---
 
-Point Nushir at a feed and new items become posts.
+Give Nushir the link of a feed, and new items become drafts.
 
 ## Setting it up
 
-Add the feed URL, choose the channels, and choose whether items are queued as
-drafts or scheduled directly.
+Open **Settings**, then **Auto Post**. Add the feed URL and choose the channels.
+Auto Post starts with the Studio [plan](/cloud/plans).
 
-## Drafts or scheduled
+## Always a draft
 
-**Drafts** are the safer default: nothing publishes until a person looks at it.
-
-**Scheduled** is genuinely hands-off, and genuinely publishes whatever the feed
-produces. Only use it on a feed you control.
+The new item becomes a **draft** at the next free time. Nothing publishes until
+a person opens the draft and schedules it.
 
 ## Timing
 
-Feeds are polled periodically, not instantly. An item can take some minutes to
-appear.
+Every hour Nushir looks at the newest item in the feed. If its link is new, it
+becomes a draft. Older items that arrived in the same hour are not taken.
 
 <Warning>
-A feed that republishes old items, or changes GUIDs, can produce duplicate
-posts. Check the behaviour on drafts before switching a feed to scheduled.
+If the feed changes the link of an item, you can get the same draft twice. Look
+at a draft before you schedule it.
 </Warning>

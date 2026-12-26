@@ -8,19 +8,40 @@ react — log it, notify a channel, kick off a report.
 
 ## Setting one up
 
-Settings → webhooks. Give a URL and choose the channels it covers.
+Open **Settings**, then **Webhooks**, and press **Add a webhook**. Give a URL and
+choose the channels it covers.
+
+Webhooks need a [paid plan](/cloud/plans). Solo has 2, Studio 10 and Agency 30.
 
 ## Receiving
 
-Nushir sends a POST with a JSON body identifying the post, the channel and the
-result.
+Nushir sends a `POST` with a JSON body. The body is a list with one post in it:
+
+```json
+[
+  {
+    "id": "POST_ID",
+    "content": "Launch day.",
+    "publishDate": "2026-09-01T09:00:00.000Z",
+    "releaseURL": "https://www.instagram.com/p/EXAMPLE/",
+    "state": "PUBLISHED",
+    "integration": {
+      "id": "CHANNEL_ID",
+      "name": "My shop",
+      "providerIdentifier": "instagram",
+      "picture": "https://example.com/avatar.jpg",
+      "type": "social"
+    }
+  }
+]
+```
 
 Two things every receiver should do:
 
-1. **Return quickly.** Acknowledge, then do the work asynchronously. A slow
-   endpoint looks like a failure and will be retried.
-2. **Be idempotent.** A retry can deliver the same event twice. Key on the post
-   id so a duplicate delivery does not double-apply.
+1. **Return quickly.** Acknowledge, then do the work asynchronously. Nushir waits
+   up to 30 seconds for an answer.
+2. **Do not depend on webhooks alone.** A call that fails is not sent again. To
+   find posts you missed, list them through the [API](/public-api/introduction).
 
 ## Not to be confused with
 

@@ -4,8 +4,7 @@ description: "The `settings` object for `instagram-standalone` channels on POST 
 ---
 
 Channels whose `identifier` is `instagram-standalone` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"instagram-standalone"`.
 
@@ -13,20 +12,13 @@ Set `settings.__type` to `"instagram-standalone"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `label` | string | **required** |  |
-| `id` | string | **required** |  |
-| `title` | string | optional |  |
-| `artist` | string | optional |  |
-| `image` | string | optional |  |
-| `audio_volume` | number | optional |  |
-| `video_volume` | enum | optional | Accepted: `post`, `story`. |
-| `is_trial_reel` | object | optional |  |
+| `post_type` | enum | **required** | Accepted: `post`, `story`. |
+| `is_trial_reel` | boolean | optional |  |
 | `graduation_strategy` | enum | optional | Accepted: `MANUAL`, `SS_PERFORMANCE`. |
-| `collaborators` | array | optional |  |
-| `audio` | object | optional |  |
+| `collaborators` | array | optional | Each item is `{ "label": "username" }`. |
+| `audio` | object | optional | `id` is required. `title`, `artist`, `image`, `audio_volume` and `video_volume` are optional. The volumes go from 0 to 100. |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

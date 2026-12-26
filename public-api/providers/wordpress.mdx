@@ -4,8 +4,7 @@ description: "The `settings` object for `wordpress` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `wordpress` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"wordpress"`.
 
@@ -13,15 +12,27 @@ Set `settings.__type` to `"wordpress"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `title` | string | **required** |  |
-| `main_image` | object | optional |  |
-| `type` | string | **required** |  |
-| `categories` | number | optional |  |
-| `tags` | number | optional |  |
+| `title` | string | **required** | At least 2 characters. |
+| `type` | string | **required** | The post type of your site, for example `post`. Letters, numbers, `-` and `_` only. |
+| `main_image` | object | optional | `{ "id", "path" }` from an upload. |
+| `categories` | array of numbers | optional | The category ids of your site, for example `[3, 7]`. |
+| `tags` | array of numbers | optional | The tag ids of your site, for example `[12]`. |
 | `status` | enum | optional | Accepted: `publish`, `draft`, `pending`, `private`. |
 
+Example:
+
+```json
+{
+  "__type": "wordpress",
+  "title": "Our new store is open",
+  "type": "post",
+  "categories": [3],
+  "tags": [12],
+  "status": "publish"
+}
+```
+
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

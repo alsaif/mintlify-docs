@@ -3,9 +3,12 @@ title: "MeWe"
 description: "The `settings` object for `mewe` channels on POST /posts."
 ---
 
+<Note>
+This channel is marked **Coming soon** in the app. You cannot connect it yet.
+</Note>
+
 Channels whose `identifier` is `mewe` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"mewe"`.
 
@@ -13,11 +16,10 @@ Set `settings.__type` to `"mewe"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `postType` | enum | **required** | Where to post: timeline or group Accepted: `timeline`, `group`. |
-| `group` | string | optional | Group must be an id |
+| `postType` | enum | **required** | Accepted: `timeline`, `group`. |
+| `group` | string | if `postType` is `group` | The id of the group. |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

@@ -4,8 +4,7 @@ description: "The `settings` object for `devto` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `devto` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"devto"`.
 
@@ -13,14 +12,23 @@ Set `settings.__type` to `"devto"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `title` | string | **required** |  |
-| `main_image` | object | optional |  |
-| `canonical` | string | optional |  |
-| `organization` | string | optional |  |
-| `tags` | array | **required** |  |
+| `title` | string | **required** | At least 2 characters. |
+| `main_image` | object | optional | `{ "id", "path" }` from an upload. |
+| `canonical` | string (URL) | optional | The first address of the article, if it is published elsewhere. |
+| `organization` | string | optional | The id of your organization on Dev.to. |
+| `tags` | array | optional | At most 4 items. Each item is `{ "value": 1, "label": "news" }`. The `value` is a number. |
+
+Example:
+
+```json
+{
+  "__type": "devto",
+  "title": "How we plan a week of posts",
+  "tags": [{ "value": 1, "label": "news" }]
+}
+```
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

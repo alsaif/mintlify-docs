@@ -3,26 +3,27 @@ title: "Known issues"
 description: "Current limitations worth knowing before you hit them."
 ---
 
-An honest list, maintained as things change.
+We keep this list up to date.
 
 ## Platform-side constraints
 
-- **TikTok visibility follows the selected audience.** Nushir's production app
-  is approved for Direct Post, but a saved Self only post remains private.
-  Choose from the creator's current permitted privacy options. An inbox upload
-  still needs completion in TikTok; a successful private post is not public.
+- **You choose who sees a TikTok post.** A post with **Self only** stays private.
+  Choose the audience under **Who can see this video?**. If you send the post to
+  the TikTok inbox, finish it in TikTok.
 - **Instagram Stories cannot carry all composer features** — Stories accept
   media plus limited options, by Instagram's design.
 - **Reddit moderation is invisible to the API.** A post can be published
   successfully and removed by subreddit moderators moments later; Nushir still
-  shows it as published because, from the API's view, it was.
+  shows it as published because, from the API's view, it was. Reddit is marked
+  **Coming soon** in the app, so you cannot connect it yet.
 
 ## Product limitations
 
-- **Analytics backfill is shallow** — metrics collection starts when a channel
-  is connected; history from before then is not imported.
-- **Moving a published post edits the record, not the platform** — see
+- **Analytics depend on the platform.** Nushir asks the platform for the days you
+  choose. How far back it goes depends on the platform.
+- **Moving a published post does not move it on the platform.** The app asks if
+  you want to change the date in Nushir or publish the post again — see
   [moving posts](/general/calendar/moving-posts).
 
-Found something that belongs here? Tell [support](/general/support) — the list
-only stays honest if it is maintained.
+Found something that belongs here? Tell [support](/general/support) — we will
+add it.

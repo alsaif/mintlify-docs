@@ -4,8 +4,7 @@ description: "The `settings` object for `moltbook` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `moltbook` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"moltbook"`.
 
@@ -13,10 +12,9 @@ Set `settings.__type` to `"moltbook"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `submolt` | string | **required** |  |
+| `submolt` | string | optional | The community to post to. |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

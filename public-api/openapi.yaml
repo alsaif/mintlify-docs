@@ -5,10 +5,6 @@ info:
   description: |
     Schedule, publish and measure social posts on Nushir from your own code.
 
-    Every route below is derived from the running application
-    (`public.integrations.controller.ts`), so this document describes what the
-    API actually does rather than what it is intended to do.
-
     ## Base URL
 
     ```
@@ -17,13 +13,13 @@ info:
 
     ## Authentication
 
-    Send your key in the `Authorization` header. There is no `Bearer` prefix.
+    Send your key in the `Authorization` header. A `Bearer` prefix is optional.
 
     ```
     Authorization: your-api-key
     ```
 
-    Use an organization API key created in *Settings → Developers*.
+    Use the workspace API key from *Settings → Developers*.
     It is scoped to the workspace that created it. MCP OAuth tokens cannot
     access this REST API; use the OAuth MCP endpoint for delegated clients.
 
@@ -31,14 +27,15 @@ info:
 
     ## Rate limits
 
-    **90 requests per hour** per organisation, counted across every endpoint.
-    Crossing the limit returns `429`; the window is one hour from each request.
+    **90 calls to `POST /posts` per hour** for each workspace. Other calls do
+    not count. If you go over the limit, the answer is `429`. Wait and try
+    again.
 
     ## Try it from these pages
 
     Every endpoint page has a runnable panel. Paste your API key into the
     `Authorization` field, fill the parameters, and send - the request runs
-    against your real organisation, so anything you create or delete is real.
+    against your real workspace, so anything you create or delete is real.
 
     ## Channel or integration?
 
@@ -55,14 +52,18 @@ info:
 
     | Status | Meaning |
     |---|---|
-    | `400` | The body failed validation. The response names the offending fields. |
+    | `400` | The request is not valid. The answer names what is wrong. |
     | `401` | Missing or invalid `Authorization` header. |
-    | `403` | Authenticated, but the plan does not permit the action. |
-    | `404` | No such object **in your organisation**. |
+    | `402` | Authenticated, but the plan does not permit the action. `code` names the reason. |
+    | `404` | No such object **in your workspace**. |
+    | `429` | More than 90 calls to `POST /posts` in one hour. |
 
-    A `404` is returned rather than `403` when an object exists but belongs to
-    someone else, so the API never confirms that another organisation's id is
-    real.
+    The reason is in `message`. Some answers, such as every `401`, have `msg`
+    and no `message`.
+
+    With a wrong id, most calls answer `404`. `POST /posts` and
+    `PUT /posts/{id}/status` answer `400`. An id of another workspace gives the
+    same answer, so the API never confirms that it is real.
 servers:
   - url: https://platform.nushir.com/api/public/v1
     description: Production
@@ -89,8 +90,8 @@ components:
       in: header
       name: Authorization
       description: |
-        Your organization API key from *Settings → Developers*. MCP OAuth tokens
-        are rejected. Send the key raw — do **not** prefix it with `Bearer`.
+        Your workspace API key from *Settings → Developers*. MCP OAuth tokens
+        are rejected. A `Bearer` prefix is optional.
   schemas:
     Integration:
       type: object
@@ -104,7 +105,7 @@ components:
         identifier:
           type: string
           description: >-
-            The platform this channel posts to — `x`, `linkedin`, `tiktok`,
+            The platform this channel posts to — `x`, `youtube`, `tiktok`,
             `instagram`, and so on. This value decides which `settings` object
             a post must carry.
           example: tiktok
@@ -114,8 +115,9 @@ components:
         disabled:
           type: boolean
           description: >-
-            A disabled channel stays on the account and keeps its history, but
-            is skipped when a post is published.
+            A disabled channel stays on the account and keeps its history. If the
+            time of a post comes while its channel is disabled, the post fails
+            with the state `ERROR`.
         profile:
           type: string
           description: The handle or profile id on the platform.
@@ -128,17 +130,17 @@ components:
             name: { type: string }
     MediaItem:
       type: object
-      required: [id]
+      required: [id, path]
       properties:
         id:
           type: string
-          description: An id returned by one of the upload routes.
+          description: The `id` that the upload returned.
         path:
           type: string
-          description: Public URL of the stored file.
+          description: The `path` that the upload returned. A post needs both.
     PostContent:
       type: object
-      required: [content]
+      required: [content, image]
       properties:
         content:
           type: string
@@ -150,7 +152,11 @@ components:
           description: Present when updating an existing part.
         image:
           type: array
+          description: The pictures and videos of this part. Send `[]` if there are none.
           items: { $ref: '#/components/schemas/MediaItem' }
+        delay:
+          type: number
+          description: Minutes to wait after the previous part. Optional.
     PostGroup:
       type: object
       required: [integration, value]
@@ -166,7 +172,10 @@ components:
           description: >-
             One entry per part of the post. A single entry is an ordinary post;
             several entries make a thread on platforms that support one, and
-            become follow-up comments on those that do not.
+            become comments on most others. Some platforms publish the first
+            entry only: TikTok, YouTube, Pinterest, Google My Business,
+            WordPress, Medium, Hashnode, Dev.to, Tumblr, MeWe, Dribbble and
+            ListMonk.
           items: { $ref: '#/components/schemas/PostContent' }
         group:
           type: string
@@ -219,6 +228,12 @@ components:
             - type: array
               items: { type: string }
         error: { type: string }
+        msg:
+          type: string
+          description: The reason, in answers that have no `message`, such as a `401`.
+        code:
+          type: string
+          description: The reason as a fixed word, in a `402`.
 
 paths:
   /integrations:
@@ -227,14 +242,14 @@ paths:
       summary: List channels
       operationId: listIntegrations
       description: |
-        Every channel connected to your organisation, including disabled ones.
+        Every channel connected to your workspace, including disabled ones.
 
         This is the route to call first: almost everything else needs an
         integration `id`, and posting needs the `identifier` to know which
         settings object to send.
       responses:
         '200':
-          description: The organisation's channels.
+          description: The workspace's channels.
           content:
             application/json:
               schema:
@@ -253,6 +268,8 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
+              example:
+                msg: Invalid API key
 
   /integrations/{id}:
     delete:
@@ -260,10 +277,11 @@ paths:
       summary: Disconnect a channel
       operationId: deleteIntegration
       description: |
-        Disconnects the channel and deletes the stored credentials.
+        Disconnects the channel and deletes its posts from Nushir, published
+        ones included. If a post went to several channels, its whole group is
+        deleted.
 
-        Posts already published stay where they are — on the platform and in
-        your history. Posts still queued for this channel will not publish.
+        What is already on the platform stays there.
       parameters:
         - name: id
           in: path
@@ -271,7 +289,6 @@ paths:
           schema: { type: string }
       responses:
         '200': { description: Disconnected. }
-        '404': { description: No such channel in your organisation. }
 
   /integration-settings/{id}:
     get:
@@ -279,8 +296,8 @@ paths:
       summary: Get a channel's settings
       operationId: getIntegrationSettings
       description: |
-        The saved per-channel options — the defaults applied when a post does
-        not specify its own `settings`.
+        The rules of the channel's platform: its text limit, the `settings`
+        object a post needs, and the tools you can call for it.
       parameters:
         - name: id
           in: path
@@ -288,23 +305,20 @@ paths:
           schema: { type: string }
       responses:
         '200':
-          description: The channel's stored settings.
-        '404': { description: No such channel in your organisation. }
+          description: The rules, the text limit, the settings and the tools.
+        '404': { description: No such channel in your workspace. }
 
   /is-connected:
     get:
       tags: [Integrations]
-      summary: Check for any working channel
+      summary: Check your API key
       operationId: isConnected
       description: |
-        A cheap health check: does this organisation have at least one channel
-        that could publish right now?
-
-        Useful as a pre-flight before showing a composer, so the user is told
-        to connect a channel rather than being handed a form that cannot post.
+        A cheap check that your API key works. It does not look at your
+        channels. To see them, list your integrations.
       responses:
         '200':
-          description: Whether a usable channel exists.
+          description: The key works.
 
   /groups:
     get:
@@ -315,7 +329,7 @@ paths:
         Client groups bundle channels per customer, so an agency can filter the
         calendar to one client at a time.
       responses:
-        '200': { description: The organisation's client groups. }
+        '200': { description: The workspace's client groups. }
 
   /social/{integration}:
     get:
@@ -324,11 +338,14 @@ paths:
       operationId: getIntegrationUrl
       description: |
         Returns the platform's authorisation URL. Send the user there; they
-        approve access on the platform and are returned to Nushir, which
-        completes the exchange and stores the credentials.
+        approve access on the platform and are returned to Nushir, and the channel
+        is connected.
 
         The `integration` parameter is the platform identifier — `tiktok`,
-        `linkedin`, `instagram` and so on.
+        `youtube`, `instagram` and so on.
+
+        Some platforms are marked **Coming soon** in the app. You cannot connect
+        them yet.
       parameters:
         - name: integration
           in: path
@@ -338,6 +355,15 @@ paths:
       responses:
         '200':
           description: The URL to send the user to.
+        '400':
+          description: |
+            The platform is coming soon, its identifier is wrong, or it can only
+            be connected in the app. The reason is in `msg`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                msg: This channel is coming soon. It cannot be connected yet.
 
   /find-slot/{id}:
     get:
@@ -345,11 +371,11 @@ paths:
       summary: Find the next free slot
       operationId: findSlot
       description: |
-        Returns the next posting time that is free for this channel, according
-        to its configured time slots and what is already scheduled.
+        Returns the next posting time of this channel at which the workspace has
+        no other post.
 
-        This is how you schedule "the next sensible time" without reimplementing
-        the slot rules yourself.
+        The time is in UTC and has no `Z` at the end. Add the `Z` before you
+        send it to `POST /posts`.
       parameters:
         - name: id
           in: path
@@ -357,7 +383,7 @@ paths:
           schema: { type: string }
       responses:
         '200':
-          description: The next free datetime.
+          description: The next free time, in UTC.
           content:
             application/json:
               schema:
@@ -365,16 +391,30 @@ paths:
                 properties:
                   date:
                     type: string
-                    format: date-time
+                    example: '2026-09-02T09:00:00'
 
   /posts:
     get:
       tags: [Posts]
       summary: List posts
       operationId: listPosts
+      x-codeSamples:
+        - lang: bash
+          label: cURL
+          source: |
+            curl "https://platform.nushir.com/api/public/v1/posts?startDate=2026-09-01T00:00:00Z&endDate=2026-09-30T23:59:59Z" \
+              -H "Authorization: $NUSHIR_API_KEY"
+        - lang: javascript
+          label: JavaScript
+          source: |
+            const response = await fetch(
+              'https://platform.nushir.com/api/public/v1/posts?startDate=2026-09-01T00:00:00Z&endDate=2026-09-30T23:59:59Z',
+              { headers: { Authorization: process.env.NUSHIR_API_KEY } }
+            );
+            console.log(await response.json());
       description: |
-        Posts in a date window. Both bounds are required — there is no
-        unbounded listing.
+        Posts between two dates. Both dates are required, at most 93 days
+        apart.
       parameters:
         - name: startDate
           in: query
@@ -401,7 +441,7 @@ paths:
                     type: array
                     items: { $ref: '#/components/schemas/Post' }
         '400':
-          description: A date was missing or not a valid ISO-8601 string.
+          description: A date is missing or not valid, or the two dates are too far apart.
     post:
       tags: [Posts]
       summary: Create a post
@@ -417,15 +457,17 @@ paths:
 
         - `schedule` — queued for `date`.
         - `now` — published immediately.
-        - `draft` — saved, never published. Drafts skip settings validation,
-          so this is the way to park an incomplete post.
+        - `draft` — saved, never published. A draft skips the media and length
+          checks. Settings that the platform requires must still be complete.
+
+        Every body needs `date`, `shortLink`, `tags` and, in each part, `image`.
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [type, posts]
+              required: [type, date, shortLink, tags, posts]
               properties:
                 type:
                   type: string
@@ -433,23 +475,31 @@ paths:
                 date:
                   type: string
                   format: date-time
-                  description: Required when `type` is `schedule`. UTC.
+                  description: Always required, in UTC. With `now` the post does not wait for it.
                 shortLink:
                   type: boolean
                   description: Rewrite links through the short-link service.
                 tags:
                   type: array
-                  items: { type: string }
+                  description: Your calendar labels. Send `[]` if you use none.
+                  items:
+                    type: object
+                    required: [value, label]
+                    properties:
+                      value: { type: string }
+                      label: { type: string }
                 posts:
                   type: array
                   minItems: 1
                   items: { $ref: '#/components/schemas/PostGroup' }
             examples:
               schedule:
-                summary: Schedule one video to TikTok
+                summary: Schedule one picture to Instagram
                 value:
                   type: schedule
                   date: '2026-09-01T09:00:00Z'
+                  shortLink: false
+                  tags: []
                   posts:
                     - integration: { id: clx7h2k9a0001 }
                       value:
@@ -457,31 +507,45 @@ paths:
                             Three channels, one calendar.
                           image:
                             - id: med_01H9
+                              path: https://cdn.example.com/picture.jpg
                       settings:
-                        __type: tiktok
-                        privacy_level: PUBLIC_TO_EVERYONE
-                        content_posting_method: DIRECT_POST
+                        __type: instagram
+                        post_type: post
               draft:
-                summary: Park a draft, no settings needed
+                summary: Save a draft for Threads
                 value:
                   type: draft
+                  date: '2026-09-01T09:00:00Z'
+                  shortLink: false
+                  tags: []
                   posts:
-                    - integration: { id: clx7h2k9a0001 }
+                    - integration: { id: clx7h2k9a0002 }
                       value:
                         - content: Something for later.
+                          image: []
+                      settings:
+                        __type: threads
       responses:
-        '200':
+        '201':
           description: Created.
         '400':
           description: |
             Validation failed. The most common causes are a missing `settings`
-            object for a channel that requires one, and a post with no media on
-            a platform that will not accept text alone.
+            object for a channel that requires one, a missing `image` or `tags`,
+            a wrong channel id, and a post with no media on a platform that will
+            not accept text alone. The message names what is missing.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
-        '403':
-          description: The plan's monthly post allowance is exhausted.
+              example:
+                statusCode: 400
+                message:
+                  - posts.0.settings.Choose who can see this TikTok post.
+                error: Bad Request
+        '402':
+          description: |
+            The plan does not allow this post, for example because a Free
+            workspace reached its daily limit. `code` names the reason.
 
   /posts/{id}:
     delete:
@@ -489,8 +553,9 @@ paths:
       summary: Delete a post
       operationId: deletePost
       description: |
-        Deletes one post. If it has already published, this removes Nushir's
-        record — it does **not** delete anything from the platform.
+        Deletes the post and every other post in its `group`. If a post has
+        already published, this removes Nushir's record — it does **not** delete
+        anything from the platform.
       parameters:
         - name: id
           in: path
@@ -498,7 +563,7 @@ paths:
           schema: { type: string }
       responses:
         '200': { description: Deleted. }
-        '404': { description: No such post in your organisation. }
+        '404': { description: No such post in your workspace. }
 
   /posts/group/{group}:
     delete:
@@ -506,8 +571,7 @@ paths:
       summary: Delete a post group
       operationId: deletePostGroup
       description: |
-        Deletes every post sharing a `group` — the cross-channel counterpart to
-        deleting a single post.
+        Deletes every post sharing a `group`.
       parameters:
         - name: group
           in: path
@@ -519,28 +583,42 @@ paths:
   /posts/{id}/missing:
     get:
       tags: [Posts]
-      summary: What is stopping this post
+      summary: Find the published post on the platform
       operationId: getMissingContent
       description: |
-        Reports what a post still needs before it can publish — a required
-        settings field, a missing image, a caption over the platform's limit.
+        Sometimes a post is on the platform but Nushir does not have its id. For
+        such a post, this route lists items of the channel on the platform, if
+        the platform offers such a list. For every other post the list is empty,
+        and that is the normal answer.
 
-        Call this before scheduling a draft, rather than discovering the problem
-        when publishing fails.
+        It does not check a draft. To see what a post needs, read
+        `GET /integration-settings/{id}`, or the `400` answer of `POST /posts`.
       parameters:
         - name: id
           in: path
           required: true
           schema: { type: string }
       responses:
-        '200': { description: The outstanding requirements. }
+        '200':
+          description: Items of the channel, or an empty list.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string }
+                    url: { type: string }
 
   /posts/{id}/settings:
     put:
       tags: [Posts]
       summary: Update per-channel settings
       operationId: updatePostSettings
-      description: Replaces the platform-specific settings on an existing post.
+      description: |
+        Changes the platform settings of an existing post. The keys you send
+        replace the same keys. The other settings stay as they are.
       parameters:
         - name: id
           in: path
@@ -552,9 +630,14 @@ paths:
           application/json:
             schema:
               type: object
-              additionalProperties: true
+              required: [settings]
+              properties:
+                settings:
+                  type: object
+                  additionalProperties: true
       responses:
         '200': { description: Updated. }
+        '404': { description: No such post in your workspace. }
 
   /posts/{id}/status:
     put:
@@ -562,8 +645,8 @@ paths:
       summary: Change post status
       operationId: changePostStatus
       description: |
-        Moves a post between states — for example promoting a draft into the
-        queue, or pulling a queued post back to a draft.
+        `schedule` puts a draft in the queue for its date. `draft` takes a
+        scheduled post out of the queue.
       parameters:
         - name: id
           in: path
@@ -575,23 +658,23 @@ paths:
           application/json:
             schema:
               type: object
+              required: [status]
               properties:
                 status:
                   type: string
-                  enum: [QUEUE, PUBLISHED, ERROR, DRAFT]
+                  enum: [draft, schedule]
       responses:
         '200': { description: Updated. }
+        '400': { description: "No such post in your workspace, or its status cannot be changed now." }
 
   /posts/{id}/release-id:
     put:
       tags: [Posts]
-      summary: Record the published URL
+      summary: Record the platform's post id
       operationId: updateReleaseId
       description: |
-        Attaches the platform's own post id and URL to a Nushir post.
-
-        Needed when something outside Nushir did the publishing and you want the
-        calendar and analytics to know where the post ended up.
+        Saves the platform's own post id on a post that Nushir has no id for.
+        Nushir then looks for the link of the post itself.
       parameters:
         - name: id
           in: path
@@ -603,11 +686,12 @@ paths:
           application/json:
             schema:
               type: object
+              required: [releaseId]
               properties:
                 releaseId: { type: string }
-                releaseURL: { type: string }
       responses:
         '200': { description: Updated. }
+        '404': { description: No such post in your workspace. }
 
   /media:
     get:
@@ -651,7 +735,7 @@ paths:
                         path: { type: string }
                         createdAt: { type: string, format: date-time }
         '400': { description: Invalid page. }
-        '401': { description: Invalid or missing organization API key. }
+        '401': { description: Invalid or missing workspace API key. }
 
   /upload:
     post:
@@ -659,11 +743,11 @@ paths:
       summary: Upload a file
       operationId: uploadFile
       description: |
-        Uploads media and returns an id to reference from a post's `image`
-        array.
+        Uploads media and returns its `id` and `path`. Put both in the `image`
+        array of a post.
 
-        Send `multipart/form-data`. Size limits come from the deployment's
-        upload configuration, not from this API.
+        Send `multipart/form-data`. A picture can have up to 10 MB. The only video
+        format is MP4. For a big video, use `POST /upload-from-url`.
       requestBody:
         required: true
         content:
@@ -675,7 +759,7 @@ paths:
                   type: string
                   format: binary
       responses:
-        '200':
+        '201':
           description: The stored media item.
           content:
             application/json:
@@ -691,7 +775,8 @@ paths:
         travel through your own process.
 
         The URL must be publicly reachable — the server fetches it directly and
-        sends no credentials.
+        sends no credentials. A picture can have up to 10 MB and an MP4 video up
+        to 1 GB.
       requestBody:
         required: true
         content:
@@ -702,7 +787,7 @@ paths:
               properties:
                 url: { type: string, format: uri }
       responses:
-        '200':
+        '201':
           description: The stored media item.
           content:
             application/json:
@@ -713,6 +798,20 @@ paths:
       tags: [Analytics]
       summary: Channel analytics
       operationId: getChannelAnalytics
+      x-codeSamples:
+        - lang: bash
+          label: cURL
+          source: |
+            curl "https://platform.nushir.com/api/public/v1/analytics/CHANNEL_ID?date=30" \
+              -H "Authorization: $NUSHIR_API_KEY"
+        - lang: javascript
+          label: JavaScript
+          source: |
+            const response = await fetch(
+              'https://platform.nushir.com/api/public/v1/analytics/CHANNEL_ID?date=30',
+              { headers: { Authorization: process.env.NUSHIR_API_KEY } }
+            );
+            console.log(await response.json());
       description: |
         Account-level figures for one channel — followers, views and the like.
 
@@ -725,9 +824,10 @@ paths:
           schema: { type: string }
         - name: date
           in: query
-          required: false
-          schema: { type: string }
-          description: Days of history to return.
+          required: true
+          schema: { type: integer, minimum: 1 }
+          example: 30
+          description: The number of days to look back.
       responses:
         '200': { description: The metrics the platform reported. }
 
@@ -736,6 +836,20 @@ paths:
       tags: [Analytics]
       summary: Post analytics
       operationId: getPostAnalytics
+      x-codeSamples:
+        - lang: bash
+          label: cURL
+          source: |
+            curl "https://platform.nushir.com/api/public/v1/analytics/post/POST_ID?date=30" \
+              -H "Authorization: $NUSHIR_API_KEY"
+        - lang: javascript
+          label: JavaScript
+          source: |
+            const response = await fetch(
+              'https://platform.nushir.com/api/public/v1/analytics/post/POST_ID?date=30',
+              { headers: { Authorization: process.env.NUSHIR_API_KEY } }
+            );
+            console.log(await response.json());
       description: |
         Per-post performance, for platforms that report it. Only meaningful
         once the post has published.
@@ -744,6 +858,12 @@ paths:
           in: path
           required: true
           schema: { type: string }
+        - name: date
+          in: query
+          required: true
+          schema: { type: integer, minimum: 1 }
+          example: 30
+          description: The number of days to look back.
       responses:
         '200': { description: The metrics the platform reported. }
 
@@ -754,7 +874,7 @@ paths:
       operationId: listNotifications
       description: Account notifications, newest first.
       responses:
-        '200': { description: The organisation's notifications. }
+        '200': { description: The workspace's notifications. }
 
   /generate-video:
     post:
@@ -762,9 +882,8 @@ paths:
       summary: Generate a video
       operationId: generateVideo
       description: |
-        Starts a generation job on the configured video provider. Available
-        only when the deployment has one configured, and it consumes plan
-        credits.
+        Not available at the moment. The call answers `503` with the code
+        `LEGACY_AI_HELD`. Make videos on the **Create** page in the app.
       requestBody:
         required: true
         content:
@@ -773,8 +892,7 @@ paths:
               type: object
               additionalProperties: true
       responses:
-        '200': { description: The generation job. }
-        '403': { description: "Not enabled, or no credits remaining." }
+        '503': { description: "Not available. The code is LEGACY_AI_HELD." }
 
   /video/function:
     post:
@@ -782,8 +900,9 @@ paths:
       summary: Call a video provider function
       operationId: videoFunction
       description: >-
-        Invokes a named function on the video provider — used by the composer
-        to drive provider-specific steps.
+        Not useful at the moment. This call only helps to prepare a video for
+        `POST /generate-video`, and that call is not available. Make videos on
+        the **Create** page in the app.
       requestBody:
         required: true
         content:
@@ -792,4 +911,4 @@ paths:
               type: object
               additionalProperties: true
       responses:
-        '200': { description: The provider's response. }
+        '201': { description: The provider's response. }

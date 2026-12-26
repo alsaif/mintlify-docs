@@ -9,23 +9,31 @@ Drag it to a new slot — the scheduled time updates immediately. Or open the
 post and change the date in the composer, which is easier for a move of weeks
 rather than hours.
 
-Times are whole-calendar positions: dragging between days keeps the hour,
-dragging within a day changes it.
+In the week and day views, the new time depends on the layout you chose:
+
+- **Time grid:** the post takes the time of the row where you drop it, in steps of
+  15 minutes.
+- **Cards:** the post keeps its time, and only the day changes.
+
+If you drop it on another post, it takes the time of that post. In the month view
+you cannot drag a post. Open it and change the date.
 
 ## Group behaviour
 
 Posts created together share a [group](/general/concepts#post-and-post-group)
 but reschedule independently — dragging one channel's post does not move its
-siblings. Delete, by contrast, can act on the whole group.
+siblings. Delete removes the whole group.
 
 ## Published posts
 
 <Warning>
-Dragging a **published** post only edits Nushir's record of when it went out.
-Nothing changes on the platform — no platform exposes "move my post in time".
+If you drag a **published** post, the app asks what you want to do. **Just
+update the post details** changes only the date in Nushir, and nothing changes
+on the platform. **Reschedule the post** publishes it a second time.
 </Warning>
 
 ## Failed posts
 
-A post in an error state keeps its slot. Fix the cause — usually a channel
-needing reconnection — then reschedule it to a future time so it re-queues.
+A post in an error state keeps its slot. First open the platform and check that
+the post is not already there. Fix the cause — usually a channel needing
+reconnection — then press **Move post** and choose a future time so it re-queues.

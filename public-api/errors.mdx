@@ -5,18 +5,18 @@ description: "What each status means, and what it usually is."
 
 | Status | Meaning | Usually |
 |---|---|---|
-| `400` | Validation failed | A missing `settings` field, or a date that is not ISO-8601 |
-| `401` | Not authenticated | Missing header, or a `Bearer ` prefix that should not be there |
-| `403` | Not permitted | Plan limit reached |
-| `404` | Not found | Wrong id — or an id belonging to another organisation |
-| `429` | Rate limited | Over 90 requests in the hour — wait and retry |
+| `400` | The request is not valid | A missing `settings` field, a date that is not ISO-8601, or a wrong channel id in `POST /posts` |
+| `401` | Not authenticated | Missing header, or a wrong key |
+| `402` | Plan does not allow it | Plan limit reached — `code` names the reason |
+| `404` | Not found | Wrong id — or an id that belongs to another workspace |
+| `429` | Rate limited | More than 90 calls to create posts in one hour — wait and try again |
 
 ## Shape
 
 ```json
 {
   "statusCode": 400,
-  "message": ["settings.privacy_level should not be empty"],
+  "message": ["posts.0.settings.Choose who can see this TikTok post."],
   "error": "Bad Request"
 }
 ```
@@ -24,19 +24,36 @@ description: "What each status means, and what it usually is."
 `message` is a string for single errors and an array when several fields failed.
 Handle both.
 
-## Why a wrong id gives 404, not 403
+Some answers have `msg` and no `message`. A `401` always looks like this:
 
-An object that exists but belongs to another organisation returns `404`, the
-same as one that does not exist at all. That is deliberate: the API never
-confirms that someone else's id is real.
+```json
+{ "msg": "Invalid API key" }
+```
+
+Read `message` first. If it is not there, read `msg`.
+
+A `402` also carries `code`, for example `CHANNEL_LIMIT_REACHED`. Read the code
+rather than the message.
+
+## If the id is wrong
+
+Most calls answer `404`. Creating a post for a wrong channel and changing the
+status of a wrong post answer `400`. A few lists, such as the analytics of a post,
+come back empty.
+
+The answer is the same if the id belongs to another workspace. That is deliberate:
+the API never confirms that someone else's id is real.
 
 ## Validation is the one to plan for
 
-Most integration failures are `400` from `POST /posts`, and nearly always a
-platform that needs `settings` the caller did not send. Two ways to avoid
-discovering that in production:
+Most failures are `400` from `POST /posts`. Nearly always the platform needs
+`settings` that you did not send. The answer names what is missing. Two ways to
+know it before you go live:
 
-1. Create as `draft` — validation is skipped — then call
-   `GET /posts/{id}/missing` to be told exactly what is outstanding.
+1. Call `GET /integration-settings/{id}`. It returns the rules of the channel:
+   the text limit and the settings that a post needs.
 2. Read [channel settings](/public-api/channel-settings) for the platforms
    you support.
+
+A `draft` skips the media and length checks only. Settings that the platform
+requires must still be complete.

@@ -3,13 +3,13 @@ title: "Limits"
 description: "How plan limits are counted, and what happens at the edge."
 ---
 
-Three kinds of limit, counted differently.
+Each kind of limit is counted in its own way.
 
 ## Channels
 
-Counted as **connected**, including disabled ones. At the limit, connecting
-another is blocked until one is deleted — disabling is not enough, because a
-disabled channel keeps its connection.
+Only channels that are **switched on** count. At the limit, you cannot connect
+another one. After a move to a lower plan, Nushir switches off the channels
+over the limit — see [upgrades and downgrades](/cloud/downgrades).
 
 ## The Free daily limit
 
@@ -17,13 +17,25 @@ Free workspaces can publish five posts or replies per day. The app, the API and 
 
 Free also holds up to five scheduled posts and five drafts at a time, with one attachment per post.
 
-## Team seats
+## Posts to X
 
-Counted as invited members, including pending invitations. Removing a member
-frees the seat immediately.
+Paid plans include a number of posts to X each month: Solo 20, Studio 50,
+Agency 100, Ultimate 150. Every post and every reply on X counts. The count
+starts again on the first day of the month, in UTC.
 
-## Where you stand
+## AI credit
 
-Billing settings shows current usage against each limit. The API returns `403`
-with a named limit when a call would cross one — see
+Paid plans include credit every month: Solo 200, Studio 500, Agency 1,200,
+Ultimate 2,500. Free and lifetime plans include none. What is left at the end of
+the month is not carried over. See [AI credit](/general/credit).
+
+## People
+
+Free and Solo have one user. Studio, Agency and Ultimate have no limit on
+members, and seats are not counted.
+
+## See your use
+
+The **Billing** page shows your channels and your AI credit. When your plan does
+not allow a call, the API answers `402`, and `code` names the reason — see
 [errors](/public-api/errors).

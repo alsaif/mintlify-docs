@@ -3,9 +3,12 @@ title: "Tumblr"
 description: "The `settings` object for `tumblr` channels on POST /posts."
 ---
 
+<Note>
+This channel is marked **Coming soon** in the app. You cannot connect it yet.
+</Note>
+
 Channels whose `identifier` is `tumblr` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"tumblr"`.
 
@@ -19,7 +22,6 @@ Set `settings.__type` to `"tumblr"`.
 | `tags` | string | optional |  |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

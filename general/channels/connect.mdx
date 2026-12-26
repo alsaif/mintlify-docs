@@ -3,8 +3,15 @@ title: "Connect a channel"
 description: "The ways a platform connects, and what to do when one fails."
 ---
 
-**Add Channel**, pick a platform, approve access on the platform, and you are
-returned to Nushir with the channel connected.
+Press **Connect a channel** on **Home**, or open **Channels** and press a platform
+under **Add Channel**. Pick your platform in the list, approve access on the
+platform, and you are returned to Nushir with the channel connected. If the card
+says **Finish setup**, press it and choose your page or account.
+
+[Bluesky](/general/platforms/bluesky) connects in a different way. See its page.
+
+If a platform is marked **Coming soon**, you cannot connect it yet. You find the
+list in the [platform reference](/general/platforms/overview).
 
 ## What you are approving
 
@@ -12,8 +19,8 @@ Nushir asks each platform for the narrowest set of permissions that still lets
 it do the job: read your profile so the channel can be labelled, read your
 published posts so a scheduled post can be confirmed, and publish on your behalf.
 
-You can withdraw access at any time — from the channel menu here, or from the
-platform's own connected-apps settings.
+You can withdraw access at any time from the platform's own connected-apps
+settings.
 
 ## Account types
 
@@ -25,15 +32,15 @@ connection appears to work but cannot publish:
 |---|---|
 | Instagram | Business or Creator account |
 | Facebook | A Page — personal profiles cannot be published to |
-| TikTok | Publishing needs the app approved for the Content Posting API |
-| LinkedIn Page | You must be an administrator of the page |
+| TikTok | Any account. You choose who can see each post |
+| Pinterest | A business account |
 
 ## When it fails
 
 <AccordionGroup>
   <Accordion title="Sent back with an error immediately">
-    Usually a mismatch between the redirect URL registered with the platform and
-    the one used. On a hosted account this is our side — contact support.
+    Try once more. If it happens again, the fault can be on our side. Write to
+    [support](/general/support) with the name of the platform and the time.
   </Accordion>
 
   <Accordion title="Connected, but shows as needing reconnection">
@@ -43,7 +50,8 @@ connection appears to work but cannot publish:
   </Accordion>
 
   <Accordion title="Connected, then stops working weeks later">
-    Normal. Several platforms expire tokens on a fixed cycle, and changing your
-    password on the platform revokes them. Reconnect from the channel menu.
+    This is normal. On several platforms the connection ends after a fixed time. It
+    also ends when you change your password there. Open **Channels** and press
+    **Reconnect**.
   </Accordion>
 </AccordionGroup>

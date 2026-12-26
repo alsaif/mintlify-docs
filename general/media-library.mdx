@@ -1,10 +1,11 @@
 ---
 title: "Media library"
-description: "Everything you have uploaded, in one place."
+description: "Everything you have uploaded or created, in one place."
 ---
 
 Every file uploaded through the composer or the API lands here and can be reused
-without uploading again.
+without uploading again. Pictures and videos you make in
+[Create](/general/create) are saved here too.
 
 ## Reuse
 
@@ -13,11 +14,13 @@ number of posts.
 
 ## Deleting
 
-Removing a file from the library does not affect posts already published — those
-live on the platform. It does break **queued** posts that reference it, which
-will then fail validation.
+Removing a file from the library does not change published posts. They live on
+the platform.
+
+You cannot delete a file that is still in a draft or a scheduled post. Remove it
+from the post first.
 
 ## Uploading over the API
 
 See [images and video](/general/composer/media) for both upload routes. Every
-upload returns an `id`, which is what a post's `image` array references.
+upload returns an `id` and a `path`. A post's `image` array needs both.

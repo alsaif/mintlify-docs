@@ -4,8 +4,7 @@ description: "The `settings` object for `facebook` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `facebook` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"facebook"`.
 
@@ -13,12 +12,12 @@ Set `settings.__type` to `"facebook"`.
 
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `url` | string (URL) | optional |  |
+| `url` | string (URL) | optional | A link to show as a preview card, only for a text post without media. It starts with `http://` or `https://` and has at most 2048 characters. |
 | `post_type` | enum | optional | Accepted: `post`, `story`. |
-| `text_format_preset_id` | string | optional |  |
+| `title` | string | optional | The title of a video. Used only for a video post that is not a story. |
+| `text_format_preset_id` | string | optional | The id of a Facebook background for a short text post without media. |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

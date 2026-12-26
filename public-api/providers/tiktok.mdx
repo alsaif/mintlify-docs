@@ -4,28 +4,30 @@ description: "The `settings` object for `tiktok` channels on POST /posts."
 ---
 
 Channels whose `identifier` is `tiktok` validate the `settings` object below.
-This page is generated from the application's own validation layer, so it
-matches exactly what the server accepts.
+The table follows the checks of the server.
 
 Set `settings.__type` to `"tiktok"`.
 
 ## Fields
 
+With `UPLOAD`, only `content_posting_method` and `posting_consent` are required.
+
 | Field | Type | Required | Notes |
 |---|---|---|---|
-| `title` | object | optional | Used as the title of the post. The only setting TikTok keeps when content_posting_method=UPLOAD. |
+| `title` | string | optional | The title of the post, at most 90 characters. The only setting TikTok keeps when content_posting_method=UPLOAD. |
 | `privacy_level` | enum | **required** | Applied only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD. Accepted: `PUBLIC_TO_EVERYONE`, `MUTUAL_FOLLOW_FRIENDS`, `FOLLOWER_OF_CREATOR`, `SELF_ONLY`. |
 | `duet` | boolean | **required** | Video posts only, and only when content_posting_method=DIRECT_POST. TikTok has no duet setting for photo posts. |
 | `stitch` | boolean | **required** | Video posts only, and only when content_posting_method=DIRECT_POST. TikTok has no stitch setting for photo posts. |
 | `comment` | boolean | **required** | Applied only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD. |
 | `autoAddMusic` | enum | **required** | Photo posts only, and only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD. Accepted: `yes`, `no`. |
-| `brand_content_toggle` | boolean | **required** | Applied only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD. |
+| `brand_content_toggle` | boolean | **required** | `true` if the post promotes another brand. It cannot be `true` with `SELF_ONLY`. Applied only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD. |
 | `video_made_with_ai` | boolean | optional | Labels the post as AI generated. Video posts only, and only when content_posting_method=DIRECT_POST. TikTok has no AI-generated label for photo posts, and discards it on UPLOAD. |
-| `brand_organic_toggle` | boolean | **required** | Applied only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD. |
+| `brand_organic_toggle` | boolean | **required** | `true` if the post promotes your own brand. Applied only when content_posting_method=DIRECT_POST. Ignored by TikTok on UPLOAD. |
+| `disclose` | boolean | optional | `true` if the post promotes a brand. Then `brand_organic_toggle` or `brand_content_toggle` must be `true` too. |
 | `content_posting_method` | enum | **required** | Required. Use "DIRECT_POST" to actually publish the post to TikTok. Accepted: `DIRECT_POST`, `UPLOAD`. |
+| `posting_consent` | boolean | **required** | Must be `true`. Send it only after the person has seen this post and agreed to send it to TikTok. |
 
 <Note>
-Settings are validated when a post is scheduled or published. Drafts skip this
-validation entirely - see [errors](/public-api/errors) for how failures are
-reported.
+`POST /posts` checks these settings for every post, drafts too. See
+[errors](/public-api/errors) for how failures are reported.
 </Note>

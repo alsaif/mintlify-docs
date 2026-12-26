@@ -9,30 +9,40 @@ Add a part in the composer and the post becomes multi-part.
 
 | Behaviour | Platforms |
 |---|---|
-| Publishes as a native thread | X, Bluesky, Mastodon, Threads |
+| Publishes as a thread | X, Bluesky, Mastodon, Threads |
 | Publishes the first part, then the rest as comments | Most others |
+| Publishes the first part only | TikTok, YouTube, Pinterest, Google My Business, WordPress, Medium, Hashnode, Dev.to, Tumblr, MeWe, Dribbble, ListMonk |
 
-Either way the parts arrive in order, and the composer shows which behaviour
-applies before you schedule.
+In the first two cases the parts arrive in order. Mastodon is marked **Coming
+soon** in the app. You cannot connect it yet.
+
+<Warning>
+The editor can let you add a part for a channel of the last row, for example in
+the text for all channels. That part is not published there. Put everything in the
+first part.
+</Warning>
 
 ## Delays
 
 A part can carry a delay, so a follow-up comment does not land in the same
 second as the post. Useful where an immediate self-comment reads as automated.
+In the editor you choose from one minute to two hours, or write your own number
+of minutes.
 
 ## Over the API
 
-Parts are entries in `value`:
+Parts are entries in `value`. Every part needs `image`, even when it has no file:
 
 ```json
 {
   "integration": { "id": "CHANNEL_ID" },
   "value": [
-    { "content": "The opening line." },
-    { "content": "The follow-up." },
-    { "content": "The link.", "delay": 300 }
+    { "content": "The opening line.", "image": [] },
+    { "content": "The follow-up.", "image": [] },
+    { "content": "The link.", "image": [], "delay": 5 }
   ]
 }
 ```
 
-`delay` is in seconds, measured from the previous part.
+`delay` is in **minutes**, measured from the previous part. `5` means five
+minutes.

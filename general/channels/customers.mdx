@@ -8,18 +8,20 @@ Client groups fix that.
 
 ## Grouping channels
 
-Assign a channel to a client from its menu. A channel belongs to at most one
-client group.
+Groups you already have keep working, and the client's name shows on the card of
+each channel under **Channels**. The web app has no button today to put a channel
+in a group. A channel belongs to at most one client group.
 
 ## Filtering
 
-Select a client above the calendar and everything narrows to their channels —
-the calendar, the composer's channel list, and analytics.
+Open the search on the calendar and choose the client under **Group**. The
+calendar then shows only their posts. In the editor you can also choose a client,
+when your channels are in different groups. The two choices are separate, and
+Analytics has no choice of client.
 
 ## Over the API
 
-`GET /groups` lists them, and both post listing and creation accept a `customer`
-parameter to scope the request:
+`GET /groups` lists them. To list the posts of one client, add `customer`:
 
 ```bash
 curl "https://platform.nushir.com/api/public/v1/posts?startDate=2026-09-01T00:00:00Z&endDate=2026-09-30T23:59:59Z&customer=CLIENT_ID" \

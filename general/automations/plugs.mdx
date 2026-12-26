@@ -3,30 +3,34 @@ title: "Plugs"
 description: "Automatic follow-up actions on posts that perform."
 ---
 
-A plug watches a published post and acts when it crosses a threshold.
+A plug watches a published post and acts when it passes a number of likes that
+you choose. Plugs work on X, Bluesky and Threads, and need a
+[paid plan](/cloud/plans). LinkedIn pages are marked **Coming soon**. You cannot
+connect them yet.
 
 ## What they do
 
-**Auto-repost** — publish the post again after it passes a threshold, to reach
-people who missed it.
+**Auto Repost Posts** — repost the same post after it passes the number of likes,
+to reach people who missed it. It works on X and Bluesky.
 
-**Auto-comment** — add a prepared comment once a post performs. Often used to
-put the link in a comment rather than the post body, where a platform penalises
-outbound links.
+**Auto plug post** — add a comment that you prepared once a post passes the number
+of likes. It works on X, Bluesky and Threads. You can use it to put a link in a comment and not
+in the post.
 
 ## Setting one up
 
-**Plugs** in the sidebar, choose the channel, set the threshold and the action.
-Plugs are per channel, so a rule for one account does not silently apply to
-another.
+Open **Plugs** in the menu. There is one card for each action and channel. Press
+the card with the action and your channel, set the number of likes and press
+**Activate**. A card that you have not set shows **Not set up**.
+
+A plug works for one channel only. Another account needs its own.
 
 ## Worth knowing
 
 <Warning>
-Thresholds depend on the platform reporting the metric. On a platform that
-reports nothing, a plug will never fire — see [analytics](/general/analytics) for
-which platforms report what.
+Nushir looks at the likes every 6 hours, three times after the post publishes. If
+the post passes the number later than that, the plug does not run.
 </Warning>
 
 Reposting the same content repeatedly is treated as spam on several platforms.
-Auto-repost is safest used sparingly and on platforms where reposting is normal.
+Use it from time to time only.
