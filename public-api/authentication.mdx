@@ -13,8 +13,8 @@ A `Bearer` prefix is optional. `Authorization: Bearer your-api-key` works too.
 
 ## Workspace API key
 
-**API key** — from *Settings → Developers*. It works for the workspace that
-created it. This is what you want for your own integration.
+**API key** — from *Account → Workspace and team → Developers*. It works for the
+workspace that created it. This is what you want for your own integration.
 
 MCP OAuth tokens, including tokens beginning with `nus_`, are rejected by this
 REST API. Delegated assistant connections use the [MCP OAuth endpoint](/mcp/introduction)
@@ -33,7 +33,8 @@ and it can disconnect every channel on the account.
 </Warning>
 
 Keep it in an environment variable or a secret manager. If it leaks, press
-**Rotate Key** in *Settings → Developers* — the old key stops immediately.
+**Rotate Key** in *Account → Workspace and team → Developers* — the old key stops
+immediately.
 
 ## Checking a key works
 

@@ -22,6 +22,20 @@ an image or video. YouTube takes video only.
 Shown per channel. When several channels share a global draft, the lowest limit
 governs — tailor that channel separately rather than shortening everything.
 
+## A part of the post will not be published
+
+You see **Part of this post will not be published** when a channel leaves out your
+[comments or thread](/general/composer/threads-and-comments), or some of your
+[files](/general/composer/media). The composer names the channels. You can go back,
+or publish without that part.
+
+## Another workspace is open in another tab
+
+You opened another workspace in a second tab, and this page is still in the first
+one. Nushir saves nothing from here, so that the post does not go to the wrong
+workspace. Press **Go on in** with the name of the first workspace. What you wrote
+stays, and it is saved there.
+
 ## Over the API
 
 The API applies the same rules. It returns `400` and names what is missing:
@@ -42,3 +56,6 @@ first, call `GET /integration-settings/{id}`.
 
 You can still schedule to a channel that needs reconnecting, but the post will
 fail at its time. Open **Channels** and press **Reconnect** first.
+
+If a channel is switched off, its posts show **Channel off** in the calendar and are
+not published. Switch the channel on in **Channels** before their time.

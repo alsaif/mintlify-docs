@@ -19,7 +19,7 @@ info:
     Authorization: your-api-key
     ```
 
-    Use the workspace API key from *Settings → Developers*.
+    Use the workspace API key from *Account → Workspace and team → Developers*.
     It is scoped to the workspace that created it. MCP OAuth tokens cannot
     access this REST API; use the OAuth MCP endpoint for delegated clients.
 
@@ -29,7 +29,7 @@ info:
 
     **90 calls to `POST /posts` per hour** for each workspace. Other calls do
     not count. If you go over the limit, the answer is `429`. Wait and try
-    again.
+    again. An upload can also get `429` when too many files arrive at once.
 
     ## Try it from these pages
 
@@ -56,7 +56,7 @@ info:
     | `401` | Missing or invalid `Authorization` header. |
     | `402` | Authenticated, but the plan does not permit the action. `code` names the reason. |
     | `404` | No such object **in your workspace**. |
-    | `429` | More than 90 calls to `POST /posts` in one hour. |
+    | `429` | More than 90 calls to `POST /posts` in one hour, or too many uploads at once. |
 
     The reason is in `message`. Some answers, such as every `401`, have `msg`
     and no `message`.
@@ -90,8 +90,8 @@ components:
       in: header
       name: Authorization
       description: |
-        Your workspace API key from *Settings → Developers*. MCP OAuth tokens
-        are rejected. A `Bearer` prefix is optional.
+        Your workspace API key from *Account → Workspace and team → Developers*.
+        MCP OAuth tokens are rejected. A `Bearer` prefix is optional.
   schemas:
     Integration:
       type: object
@@ -173,7 +173,7 @@ components:
             One entry per part of the post. A single entry is an ordinary post;
             several entries make a thread on platforms that support one, and
             become comments on most others. Some platforms publish the first
-            entry only: TikTok, YouTube, Pinterest, Google My Business,
+            entry only: TikTok, YouTube, Pinterest, Google Business Profile,
             WordPress, Medium, Hashnode, Dev.to, Tumblr, MeWe, Dribbble and
             ListMonk.
           items: { $ref: '#/components/schemas/PostContent' }
@@ -527,7 +527,9 @@ paths:
                         __type: threads
       responses:
         '201':
-          description: Created.
+          description: |
+            Created. A post can carry `warning`. It says which parts or files the
+            channel will not publish.
         '400':
           description: |
             Validation failed. The most common causes are a missing `settings`

@@ -11,15 +11,16 @@ Add a part in the composer and the post becomes multi-part.
 |---|---|
 | Publishes as a thread | X, Bluesky, Mastodon, Threads |
 | Publishes the first part, then the rest as comments | Most others |
-| Publishes the first part only | TikTok, YouTube, Pinterest, Google My Business, WordPress, Medium, Hashnode, Dev.to, Tumblr, MeWe, Dribbble, ListMonk |
+| Publishes the first part only | TikTok, YouTube, Pinterest, Google Business Profile, WordPress, Medium, Hashnode, Dev.to, Tumblr, MeWe, Dribbble, ListMonk |
 
 In the first two cases the parts arrive in order. Mastodon is marked **Coming
 soon** in the app. You cannot connect it yet.
 
 <Warning>
-The editor can let you add a part for a channel of the last row, for example in
-the text for all channels. That part is not published there. Put everything in the
-first part.
+For a channel of the last row, put everything in the first part. The composer tells
+you there that only the first post is published. In the text for all channels you can
+still add a part. Before you schedule, the composer then names the channels that leave
+it out. Press **Back** to change the post, or **Publish the first only**.
 </Warning>
 
 ## Delays
@@ -46,3 +47,6 @@ Parts are entries in `value`. Every part needs `image`, even when it has no file
 
 `delay` is in **minutes**, measured from the previous part. `5` means five
 minutes.
+
+If a channel will not publish a part or a file, the answer of `POST /posts` has a
+`warning` on that post.

@@ -50,8 +50,8 @@ Authorization: Bearer <NUSHIR_API_KEY>
 This bearer format is for MCP; the [Public REST API](/public-api/authentication) uses its own authentication format.
 
 `<NUSHIR_API_KEY>` is a placeholder. Retrieve your real key through Nushir
-**Settings → Developers → Access → API Key** and enter it only in the client's
-protected field. Do not paste it into a conversation, screenshot, shared
+**Account → Workspace and team → Developers → Access → API Key** and enter it only in
+the client's protected field. Do not paste it into a conversation, screenshot, shared
 configuration or support ticket. An API key delegates workspace access to the
 client; OAuth provides a separate revocable connection tied to the authorizing
 member. Products serving several customers should use each customer's OAuth
@@ -327,7 +327,8 @@ review tools are missing.
 Review notifications go to the submitting human account or the active teammate
 chosen by the reviewer for shared-token posts. A delegated agent may use the
 same human account as its reviewer; its feedback still stays on the post.
-Email follows **Settings → Global Settings → Post review emails**, off by default.
+Email follows the switch **Email me about post reviews** in **Account → Preferences**,
+under **Emails**. It is off by default.
 Clients read feedback on demand; this does not wake a disconnected assistant or
 send an unsolicited message to an agent conversation. See [post reviews](/general/approvals).
 
@@ -337,8 +338,8 @@ If a social channel requires reconnection, reconnect that channel inside Nushir
 and read its current settings again before preparing another request. Changing
 the assistant connection alone does not repair the provider's credentials.
 
-To revoke OAuth access, open Nushir **Settings → Approved Apps** and revoke the
-specific authorization. Disconnect it in the host as well. Simply removing a host
+To revoke OAuth access, open **Account → Connections** in Nushir, find the assistant
+under **Assistants** and press **Remove**. Disconnect it in the host as well. Simply removing a host
 entry should not be treated as proof that its Nushir grant was revoked. A later
 connection requires fresh approval, and current membership/role requirements
 still apply.

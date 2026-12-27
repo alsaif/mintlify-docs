@@ -6,8 +6,13 @@ description: "How to add pictures and videos, and what can stop a post."
 Do you want to make a picture or a video with AI? See
 [Make pictures and videos](/general/create).
 
-Attach from the composer, or reuse anything already in the
-[media library](/general/media-library).
+Press **Insert Media** in the composer. Upload a new file there, or reuse anything
+already in the [media library](/general/media-library) and its folders. Then press
+**Add selected media**.
+
+You can upload PNG, JPEG, GIF and WebP pictures up to 10 MB, and MP4 videos up to
+1 GB. If a file is refused, see
+[upload problems](/general/troubleshooting/uploads).
 
 ## Requirements differ per platform
 
@@ -23,6 +28,17 @@ The two that catch people most often:
   outside what the platform allows.
 
 See [platform reference](/general/platforms/overview) for the per-platform table.
+
+## Files and words that are not published
+
+Some channels leave a file out. Facebook, for example, publishes a video alone, and
+Instagram publishes no picture in a comment. Before you schedule or post, the composer
+names these channels and asks you. Press **Back** to change the post, or **Publish
+without them**.
+
+A story on Instagram or Facebook has no text. Write your words on the picture or in
+the video itself, for example with
+[Words on your picture](/general/create#words-on-your-picture).
 
 ## Uploading over the API
 
@@ -54,6 +70,9 @@ Both return a media item. In the post, use its `id` and its `path`:
   "image": [{ "id": "med_01H9", "path": "https://.../photo.jpg" }]
 }
 ```
+
+If a channel will not publish a part or a file, the answer of `POST /posts` has a
+`warning` on that post.
 
 <Note>
 `upload-from-url` sends no credentials with its fetch, so the URL has to be
