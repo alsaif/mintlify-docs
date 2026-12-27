@@ -31,13 +31,14 @@ what the routes are called.
 ## Rate limits
 
 **90 calls to `POST /posts` per hour** for each workspace. Other calls do not
-count. If you go over the limit, the answer is `429`. Wait and try again.
+count. If you go over the limit, the answer is `429`. Wait and try again. An upload
+can also get `429` when too many files arrive at once.
 
 ## Testing without writing code
 
 Every endpoint page in this reference carries a runnable panel: paste your API
-key from *Settings → Developers* into the **Authorization** field, fill the
-parameters, and press **Send**.
+key from *Account → Workspace and team → Developers* into the **Authorization**
+field, fill the parameters, and press **Send**.
 
 <Warning>
 The panel talks to your real workspace - a `POST /posts` from the docs

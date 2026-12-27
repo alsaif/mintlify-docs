@@ -5,9 +5,21 @@ description: "Uploads that fail, and video that is rejected."
 
 ## The upload fails
 
-**Too large.** Keep a picture under 10 MB and a video under 1 GB. The media library
-of the [Free plan](/cloud/trial) holds 50 MB in total. A platform can set a lower
-limit. If you use the API and the video is big, send its address to
+In the media library and in the composer, Nushir tells you why a file was refused.
+The other files that you chose go on, so upload only the missing one again.
+
+| What you see | What to do |
+| --- | --- |
+| **The file cannot be used.** | Choose a JPEG, PNG, GIF or WebP picture up to 10 MB, or an MP4 video up to 1 GB. |
+| **Upload size limit exceeded.** | The files you chose are together larger than 1 GB. Upload fewer at a time, or make a file smaller. |
+| **This is over the limit of the Free plan** | The [Free plan](/cloud/trial) takes 20 files and 50 MB together. Deleted files count too, so deleting a file makes no room. Choose a [plan](/cloud/plans) to upload more. |
+| **The upload did not finish.** | Try again. If the message says so, reload the page first. |
+| **We are receiving too many files right now.** | Wait a moment, then upload again. |
+| **The file was not uploaded, because you opened another workspace in another tab.** | Go back to this workspace in the other tab, then upload again. |
+| **Our storage is full** | The problem is on our side. [Write to us](/general/support). |
+
+**Too large.** Keep a picture under 10 MB and a video under 1 GB. A platform can set
+a lower limit. If you use the API and the video is big, send its address to
 `upload-from-url`, so it does not go through your program. The same limits apply
 there.
 

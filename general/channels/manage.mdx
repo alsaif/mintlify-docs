@@ -1,9 +1,10 @@
 ---
 title: "Manage a channel"
-description: "See its status, reconnect it, or delete it."
+description: "See its status, reconnect it, switch it off, or delete it."
 ---
 
-Open **Channels** in the menu. Each connected channel has a card with its status.
+Open **Channels** in the menu. On a phone it is under **More**. Each connected
+channel has a card with its status.
 
 ## Status
 
@@ -12,11 +13,8 @@ Open **Channels** in the menu. Each connected channel has a card with its status
 | **Connected** | The channel works. **Ready to publish** is written below it. |
 | **Finish setup** | Press it and choose your page or account. |
 | **Not connected** | The platform ended the connection. Press **Reconnect**. A line below can say more, for example that access has expired. |
-| **Over plan limit** | Nushir switched the channel off, because your plan allows fewer channels. |
-
-A switched-off channel keeps its history but does not publish. It switches on
-again when your plan has room — see
-[upgrades and downgrades](/cloud/downgrades).
+| **Switched off** | The channel does not publish now. Press **Enable Channel** to use it again. |
+| **Over plan limit** | The channel does not publish, because your plan has no place for it. The owner and admins also see **See plans** on the card. See [upgrades and downgrades](/cloud/downgrades). |
 
 ## Reconnect
 
@@ -24,16 +22,42 @@ again when your plan has room — see
 and replaces the stored credentials. Nothing else about the channel changes: its
 posts, history and settings survive.
 
+## Switch a channel off and on
+
+**Disable Channel** stops publishing and keeps the channel, its posts and its
+history. The owner and admins see this button. The app asks you to confirm.
+
+While the channel is off, its scheduled posts show **Channel off** on the
+[calendar](/general/calendar/overview). When the time of such a post comes, it is
+not published and becomes **Failed**.
+
+**Enable Channel** switches the channel on again, if your plan has a free place.
+Posts whose time is still to come then go out as planned. Give a failed post a
+[new time](/general/calendar/moving-posts#failed-posts).
+
 ## Delete
 
-The web app has no button for this today. You can delete a channel through the
+The owner and admins see **Delete Channel** on the card. The app asks you to
+confirm. You can also delete a channel through the
 [API](/public-api/introduction).
 
 <Warning>
-Deleting a channel also deletes its posts from Nushir, published ones included.
-If a post went to several channels, the whole group is deleted. What is already
-on the platform stays there.
+Deleting a channel also deletes its posts from Nushir, scheduled and published
+ones. If a post went to several channels, the whole group is deleted. You cannot
+bring them back. What is already on the platform stays there.
 </Warning>
 
-If you only want Nushir to stop publishing there, remove its access in the
-platform's own connected-apps settings.
+If you only want Nushir to stop publishing there, press **Disable Channel**. You
+can also remove Nushir's access in the platform's own connected-apps settings.
+
+## Other settings of a channel
+
+- **Posting times.** The web app has no page to change them. See
+  [posting times](/general/channels/time-slots).
+- **Client group.** The card shows its name, but has no button to change it. See
+  [client groups](/general/channels/customers).
+- **A new app password for Bluesky.** Press **Reconnect** and fill in the form
+  again. See [Bluesky](/general/platforms/bluesky).
+- **The usual audience of a TikTok channel.** The owner or an admin can save it
+  through a [connected assistant](/mcp/introduction). The TikTok settings of a post
+  then show it as a reminder. You still choose the audience of each post yourself.

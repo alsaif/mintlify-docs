@@ -18,6 +18,9 @@ In the week and day views, the new time depends on the layout you chose:
 If you drop it on another post, it takes the time of that post. In the month view
 you cannot drag a post. Open it and change the date.
 
+After you drag a post, **Post moved** appears above the calendar. Press **Undo** to
+put the post back. You see **Undo** only if the old time is still to come.
+
 ## Group behaviour
 
 Posts created together share a [group](/general/concepts#post-and-post-group)
@@ -32,8 +35,21 @@ update the post details** changes only the date in Nushir, and nothing changes
 on the platform. **Reschedule the post** publishes it a second time.
 </Warning>
 
+The app asks the same question for a scheduled post whose time has already passed.
+
 ## Failed posts
 
 A post in an error state keeps its slot. First open the platform and check that
 the post is not already there. Fix the cause — usually a channel needing
 reconnection — then press **Move post** and choose a future time so it re-queues.
+
+The app then asks you to check the channel, because the post may already be there.
+Press **Reschedule the post** if it is not there, or **Cancel** to leave everything
+as it is.
+
+## Posts on a channel that is switched off
+
+These posts show **Channel off** and will not be published. A new time does not
+change that.
+[Switch the channel on](/general/channels/manage#switch-a-channel-off-and-on)
+first.

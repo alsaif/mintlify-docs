@@ -1,28 +1,107 @@
 ---
-title: "Settings"
-description: "The settings tabs, and why one might be missing."
+title: "Account and settings"
+description: "What is on each account page, and what belongs to the workspace."
 ---
 
-**Settings** in the sidebar, organised as tabs:
+Press **Account** in the menu. On a phone, press **More**, then **Account**. A second
+menu shows all pages. On a phone it is a row at the top that you can slide.
 
-| Tab | What it holds |
+| Page | What it holds |
 |---|---|
-| **Global Settings** | The name of your workspace (shown only), calendar time zone, language, email notices |
-| **Teams** | Members and roles — see [team members](/general/settings/team) |
-| **Activity log** | What was done in the workspace, for admins |
-| **Webhooks** | Messages to your own systems — see [webhooks](/general/automations/webhooks) |
-| **Auto Post** | Drafts from a feed — see [auto-post](/general/automations/auto-post-rss) |
-| **Sets** and **Signatures** | Prepared posts and sign-offs — see [reusables](/general/settings/reusables) |
-| **Developers** | API keys and OAuth apps — see [developer settings](/general/settings/developers) |
-| **Account and data** | Your account and your data |
-| **Approved Apps** | Apps and assistants you allowed, and how to remove them |
+| **Profile** | Your name, your picture and what you made lately |
+| **Security** | A copy of your data, and deleting your account |
+| **Connections** | Assistants and apps you allowed, keys from other services, API key and webhooks |
+| **Preferences** | Language, theme, time zone and emails |
+| **Plan and billing** | Your plan, cards and receipts, for the owner and admins — see [plan and billing](/cloud/subscription) |
+| **Credit** | Your balance and where it went — see [AI credit](/general/credit) |
+| **Workspace and team** | The name of the workspace, members, webhooks, sets and signatures |
+| **Help** | Answers and your requests — see [support](/general/support) |
 
-**Channels** and **Billing** are pages of their own in the menu — see
-[managing channels](/general/channels/manage) and [billing](/cloud/subscription).
+The first four pages are yours. The others are under the name of the workspace you
+are in, and most of them are about that workspace.
 
-## Why a tab might be missing
+## Profile
 
-Tabs follow role and plan. Team members below admin do not see **Activity log**
-or **Developers**. **Webhooks**, **Sets** and **Signatures** need a paid plan.
-**Teams** and **Auto Post** start with Studio. If a tab you expect is absent,
-check your role first — see [team members](/general/settings/team).
+Press **Edit profile** to change your name, your picture and **About you**. A name has
+up to 60 characters, **About you** up to 160. The picture is a JPEG, PNG, WebP or AVIF
+file of up to 10 MB. Your team sees your name on posts and approvals.
+
+Under **Details** you see your **Sign-in email** and how you sign in. You cannot change
+the sign-in email there. If you need another one, write to
+[support](/general/support).
+
+## Preferences
+
+Every choice is saved at once.
+
+- **Language** and **Theme** count for this device only.
+- **Time zone** is yours alone. Home, the date of a post and your activity use it. The
+  workspace has a time zone of its own, which the Free daily limit follows.
+- **First day of the week** is Saturday, Sunday or Monday.
+- **Show prices in another currency too** helps you compare. You always pay in Saudi
+  riyals.
+
+Under **Emails** you choose what we write to you about:
+
+| Switch | At the start |
+|---|---|
+| **Email me when a post is published** | On |
+| **Email me when a post fails** | On |
+| **Remind me to keep my posting streak** | On |
+| **Email me about post reviews** | Off |
+| **News and offers** | Off |
+
+Receipts, sign-in messages and answers from support always come.
+
+## Connections
+
+- **Assistants** lists the assistants and apps that you allowed. **Remove** ends their
+  access. **Connect your AI assistant** adds one — see [MCP](/mcp/introduction).
+- **Channels** shows if a channel needs you.
+- **Keys from other services** needs a paid plan. An admin adds and removes keys — see
+  [integrations](/general/automations/third-party).
+- **Developers** leads admins to the API key and webhooks.
+
+## Security
+
+**Download account data** gives you a file with your profile, sign-in details, support
+requests and the list of your workspaces. Posts, media and payments are not in it.
+
+There is no field for a new password here. Sign out, then use **Forgot?** on the
+sign-in page — see [if you forgot your
+password](/general/sign-in#if-you-forgot-your-password).
+
+**Delete my account** removes your sign-in for good:
+
+- You leave every workspace. Posts and receipts of a workspace that you share stay.
+- A workspace that only you use is closed. Its channels are disconnected, its
+  scheduled posts are cancelled and its plan ends.
+- If other people use a workspace and you are its only owner, make another member an
+  **Owner** first.
+- If you pay through Apple, cancel in your Apple Account as well.
+
+This cannot be undone. Download your data first.
+
+## Workspace and team
+
+| Tab | What it holds | Who sees it |
+|---|---|---|
+| **General** | The name and the time zone of the workspace. Admins can change the name. | Everybody |
+| **Teams** | Members and roles — see [team members](/general/settings/team) | Admins, from Studio |
+| **Activity log** | What was done in the workspace | Admins |
+| **Webhooks** | Messages to your own systems — see [webhooks](/general/automations/webhooks) | Paid plans |
+| **Auto Post** | Drafts from a feed — see [auto-post](/general/automations/auto-post-rss) | From Studio |
+| **Sets** and **Signatures** | Prepared posts and sign-offs — see [reusables](/general/settings/reusables) | Paid plans |
+| **Developers** | API keys and OAuth apps — see [developer settings](/general/settings/developers) | Admins |
+
+On a phone, slide the table to see who sees each tab.
+
+If a tab you expect is absent, check your role first — see
+[team members](/general/settings/team). Then check your [plan](/cloud/plans).
+
+## Notifications
+
+The bell at the top shows your newest messages about posts, reviews, your plan and
+support. **See all** opens the page with all of them. **Unread** shows only the new
+ones, and **Mark all as read** clears the mark. **Clear all** empties your own list.
+Your team keeps its own.
